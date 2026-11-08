@@ -1,0 +1,1655 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+*, *::before, *:after {
+    box-sizing: inherit;
+}
+
+/* Cadastro e login */
+
+.divisao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100vw;
+    height: 100vh;
+}
+
+.ladoEsquerdo {
+    background-color: #004729;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background-image: url("imagens/paisagem.svg");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 140% auto;
+}
+
+.ladoEsquerdo .logo h2 {
+    color: white;
+    font-size: 24px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ladoEsquerdo .textoIntro h1 {
+    color: white;
+    font-size: 40px;
+    line-height: 1.2;
+    margin-top: 80px;
+    max-width: 400px;
+}
+
+.ladoDireito {
+    background-color: #f9f9f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+}
+
+.cadastro {
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cadastro input[type="email"],
+.cadastro input[type="text"],
+.cadastro input[type="password"] {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 16px;
+    margin-top: 6px;
+    border: 1px solid #969696;
+    border-radius: 8px;
+    height: 42px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+.cadastro label {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 12px;
+    width: 100%;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+.cadastro h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.cadastro p {
+    font-size: 16px;
+    margin-bottom: 25px;
+    color: #667;
+}
+
+.cadastro h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 15px;
+    margin-bottom: 12px;
+    color: #004729;
+    border-bottom: 1px dashed #004729;
+    padding-bottom: 6px;
+}
+
+.cadastro input::placeholder {
+    color: #b0b0b0;
+}
+
+.linhaSenha {
+    display: flex;
+    width: 100%;
+    gap: 15px;
+}
+
+.linhaSenha label {
+    flex: 1;
+}
+
+.dicaSenha {
+    font-size: 12px;
+    color: #888;
+    margin-top: -5px;
+    margin-bottom: 15px;
+}
+
+.termos {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.termos input[type="checkbox"] {
+    cursor: pointer;
+}
+
+.termos label {
+    display: inline;
+    font-size: 12px;
+    font-weight: normal;
+    color: #555;
+    margin-bottom: 0;
+}
+
+.termos a {
+    color: #004729;
+    text-decoration: underline;
+}
+
+.botaoC {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 18px;
+    background-color: #004729;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.botaoC:hover {
+    background-color: #00331e;
+}
+
+.cadastro .entrar {
+    display: block;
+    text-align: center;
+    font-weight: normal;
+    font-size: 13px;
+    color: #666;
+    margin-top: 20px;
+}
+
+.entrar a {
+    color: #004729;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* Painel e módulos */
+
+.principalBody {
+    display: flex;
+    width: 100vw;
+    min-height: 100vh;
+    background-color: #f6f7f2;
+    color: #222;
+    margin: 0;
+    padding: 0;
+}
+
+/* Barra lateral */
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background-color: #003822;
+    color: #a3b899;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.sidebar .logo,
+.sidebarHeader h2 {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.subLogo {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #7b9e82;
+    margin-top: 4px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.sidebarMenu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.sidebarMenu .menuCategoria { display: none; }
+
+.menuItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #b5ccb8;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.menuItem i {
+    width: 16px;
+    height: 16px;
+}
+
+.menuItem:hover, .menuItem.active {
+    background-color: #0d4a30;
+    color: white;
+}
+
+.sidebarUser {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #08432a;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.userAvatar {
+    width: 32px;
+    height: 32px;
+    background-color: #d6e865;
+    color: #003822;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.userInfo {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+}
+
+.userInfo strong {
+    color: white;
+}
+
+.userInfo span {
+    color: #7b9e82;
+    font-size: 11px;
+}
+
+/* Cabeçalho e conteúdo */
+.mainContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.topHeader {
+    height: 60px;
+    background-color: white;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #666;
+}
+
+.topActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.selectFazenda {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #dcdcd3;
+    background-color: #f9f9f6;
+    font-size: 13px;
+    color: #003822;
+    font-weight: 600;
+}
+
+.btnIcon {
+    background: none;
+    border: 1px solid #e0e0e0;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #555;
+}
+
+.dashboardContainer {
+    padding: 32px;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.dashTitleSection {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.tagVerde {
+    font-size: 11px;
+    font-weight: bold;
+    color: #004729;
+    letter-spacing: 0.5px;
+}
+
+.dashTitleSection h1 {
+    font-size: 28px;
+    margin: 4px 0;
+    color: #111;
+}
+
+.dashTitleSection p {
+    font-size: 14px;
+    margin: 0;
+    color: #666;
+}
+
+.btnSecundario {
+    background-color: #eaf1eb;
+    color: #004729;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Cartões */
+.cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.cardMetrica {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e8eae3;
+}
+
+.cardMetricaHeader {
+    display: flex;
+    justify-content: space-between;
+    color: #666;
+    font-size: 13px;
+}
+
+.cardMetrica h2 {
+    font-size: 32px;
+    margin: 10px 0 4px 0;
+    color: #003822;
+}
+
+.cardSub {
+    font-size: 12px;
+    color: #777;
+    margin: 0;
+}
+
+.destaqueAlerta {
+    color: #c0392b;
+}
+
+/* Seções e gráfico do painel */
+.cardSecao {
+    background-color: white;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid #e8eae3;
+    margin-bottom: 24px;
+}
+
+.cardSecaoHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.cardSecaoHeader h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #111;
+}
+
+.badgeIlustrativo {
+    font-size: 11px;
+    background-color: #eaf1eb;
+    color: #004729;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.graficoContainer {
+    height: 200px;
+    display: flex;
+    align-items: flex-end;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.colunaBarras {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    width: 100%;
+    height: 100%;
+}
+
+.barraWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 40px;
+}
+
+.barra {
+    width: 100%;
+    background-color: #1e8354;
+    border-radius: 4px 4px 0 0;
+}
+
+.barraWrapper span {
+    font-size: 12px;
+    color: #777;
+}
+
+.legendaGrafico {
+    font-size: 12px;
+    color: #888;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+/* Formulários dos módulos */
+
+.formCadastroPropriedade {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.linhaForm {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.linhaForm label {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    gap: 6px;
+    text-align: left;
+}
+
+.linhaForm input[type="text"],
+.linhaForm input[type="number"],
+.linhaForm input[type="date"],
+.linhaForm textarea,
+.selectForm {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid #dcdcd3;
+    border-radius: 8px;
+    background-color: #fff;
+    box-sizing: border-box;
+    height: 40px;
+}
+
+.linhaForm textarea {
+    height: auto;
+    min-height: 72px;
+    font: inherit;
+    font-weight: normal;
+    resize: vertical;
+}
+
+.selectForm {
+    color: #555;
+}
+
+.botoesAcao {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.btnCancelar {
+    background-color: transparent;
+    color: #666;
+    border: 1px solid #dcdcd3;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.botoesAcao .botaoC {
+    width: auto;
+    padding: 10px 24px;
+    margin: 0;
+}
+
+.btnCancelar,
+.btnSecundario,
+.btnIcon {
+    text-decoration: none;
+}
+
+.btnCancelar:hover {
+    background-color: #f1f1ef;
+}
+
+.cadastro .retornoFormulario,
+.retornoFormulario {
+    margin: 8px 0;
+    font-size: 13px;
+    color: #40594a;
+}
+
+.cadastro .retornoFormulario:empty,
+.retornoFormulario:empty,
+.estadoPainel:empty,
+.alertasPainel:empty {
+    display: none;
+}
+
+/* Painel da fazenda */
+
+.btnIcon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.topActions .selectFazenda {
+    min-width: 0;
+    max-width: min(43vw, 15rem);
+}
+
+.acoesPainel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.estadoPainel {
+    margin-bottom: 12px;
+}
+
+.alertasPainel {
+    margin: 0;
+    padding-left: 20px;
+    color: #333;
+    font-size: 14px;
+}
+
+.alertasPainel li + li {
+    margin-top: 8px;
+}
+
+/* Relatórios, alertas, acesso e segurança */
+
+.agroMod .topHeader {
+    flex-shrink: 0;
+}
+
+.agroMod .dashTitleSection {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.agroMod .btnSecundario {
+    text-decoration: none;
+}
+
+.agroMod .tagVerde {
+    display: inline-block;
+}
+
+.agroMod .agroPanel {
+    background: #fff;
+    border: 1px solid #e1e8de;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 0 0 16px;
+    box-shadow: 0 3px 10px #1844220c;
+}
+
+.agroMod .agroPanel h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: #163d2a;
+}
+
+.agroMod .agroPanel p {
+    line-height: 1.5;
+}
+
+.agroMod .agroFields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.agroMod .agroFields label {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.agroMod .agroFields input,
+.agroMod .agroFields select {
+    min-width: 0;
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #c6d4ca;
+    border-radius: 6px;
+    background: #fafcf9;
+    color: #163d2a;
+    font: inherit;
+    font-weight: normal;
+}
+
+.agroMod .agroActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.agroMod .agroBtn {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: #004729;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.agroMod .agroBtn:hover {
+    filter: brightness(.90);
+}
+
+.agroMod .agroSecondary {
+    background: #edf4ec;
+    color: #004729;
+    border-color: #d7e6d8;
+}
+
+.agroMod .agroDanger {
+    background: #a1312d;
+}
+
+.agroMod .agroBtn:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+.agroMod .agroTable {
+    overflow-x: auto;
+}
+
+.agroMod table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.agroMod th,
+.agroMod td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #e4eae1;
+}
+
+.agroMod th {
+    color: #173e2b;
+    background: #edf4ec;
+}
+
+.agroMod .agroStatus {
+    font-weight: bold;
+    color: #185c39;
+}
+
+.agroMod .agroStatus:empty {
+    display: none;
+}
+
+.agroMod .agroStatus[data-error] {
+    color: #922c28;
+}
+
+.agroMod .agroConfirm {
+    background: #fff3f0;
+    border: 1px solid #eed3cd;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 14px 0 0;
+}
+
+.agroMod .agroConfirm legend {
+    color: #922c28;
+    font-weight: bold;
+}
+
+.agroMod .agroMetricGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 12px;
+}
+
+.agroMod .agroMetric {
+    padding: 12px;
+    background: #edf4ec;
+    border-radius: 7px;
+}
+
+.agroMod .agroMetric strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 20px;
+    color: #004729;
+}
+
+.agroMod .agroChart {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 16px;
+}
+
+.agroMod .agroChart > div {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+.agroMod .agroChart meter {
+    width: 100%;
+    accent-color: #287347;
+}
+
+.agroMod [hidden] {
+    display: none !important;
+}
+
+/* Telas menores */
+
+@media (max-width: 780px) {
+    .agroMod.principalBody {
+        display: block;
+        width: 100%;
+    }
+
+    .agroMod .sidebar {
+        width: auto;
+        min-width: 0;
+        height: auto;
+        position: static;
+        padding: 12px 16px;
+    }
+
+    .agroMod .sidebarMenu {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .agroMod .sidebarMenu a {
+        white-space: nowrap;
+    }
+
+    .agroMod .sidebarUser,
+    .agroMod .menuCategoria,
+    .agroMod .subLogo {
+        display: none;
+    }
+
+    .painelFazenda .sidebarUser {
+        display: flex;
+        margin-top: .75rem;
+    }
+
+    .painelFazenda .userInfo {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .agroMod .mainContent {
+        height: auto;
+    }
+
+    .agroMod .topHeader {
+        padding: 0 16px;
+    }
+
+    .agroMod .dashboardContainer {
+        padding: 16px;
+    }
+
+    .agroMod .agroFields {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 960px) {
+    .painelFazenda .cardsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .agroMod .topHeader {
+        height: auto;
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .linhaForm {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .painelFazenda .barraWrapper span {
+        font-size: 10px;
+    }
+}
+
+/* Impressão de relatórios */
+
+@media print {
+    .agroMod.principalBody,
+    .agroMod .mainContent {
+        display: block;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        background: white;
+    }
+
+    .agroMod .sidebar,
+    .agroMod .topHeader,
+    .agroMod .agroNoPrint,
+    .agroMod .agroActions,
+    .agroMod .dashTitleSection a {
+        display: none;
+    }
+
+    .agroMod .dashboardContainer {
+        padding: 0;
+    }
+
+    .agroMod .agroPanel {
+        box-shadow: none;
+    }
+}
+
+/* Complementos dos fluxos conectados, mantendo as classes originais. */
+[data-historico], [data-resultado] { max-width:100%; overflow-x:auto; margin-top:12px; }
+[data-itens] { min-width:0; border:1px solid #dce5de; padding:12px; border-radius:8px; }
+[data-item] { border-bottom:1px solid #dce5de; padding:8px 0; }
+[hidden] { display:none !important; }
+@media (max-width:780px) { .formCadastroPropriedade .linhaForm { flex-wrap:wrap; } .formCadastroPropriedade .linhaForm > label { min-width:0; flex:1 1 100%; } .formCadastroPropriedade .linhaForm input, .formCadastroPropriedade .linhaForm select { max-width:100%; } }
+
+.agroToastTray {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10000;
+    display: grid;
+    gap: .625rem;
+    width: min(25rem, calc(100% - 2rem));
+    pointer-events: none;
+}
+
+.agroToast {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .8rem 1rem;
+    border: 1px solid #d0dfd6;
+    border-left: .3rem solid #317448;
+    border-radius: .5rem;
+    background: #fff;
+    color: #203c2b;
+    box-shadow: 0 .25rem 1rem #12342525;
+    overflow-wrap: anywhere;
+    pointer-events: auto;
+}
+
+.agroToast[data-error="true"] {
+    border-left-color: #a12626;
+    color: #822323;
+}
+
+.agroToast button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0 .25rem;
+}
+
+.agroDialog {
+    margin: auto;
+    width: min(45rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid #d0dfd6;
+    border-radius: .75rem;
+    background: #fff;
+    color: #203c2b;
+    overflow: auto;
+}
+
+.agroDialog::backdrop { background: #132b22a0; }
+
+.agroAcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+    margin-top: .75rem;
+}
+
+.agroDialog .botaoC { width: auto; margin: 0; }
+
+.navegacaoAtualizada {
+    width: 100%;
+    background: #f5f7f3;
+}
+
+.navegacaoAtualizada .sidebar {
+    --nav-texto: #d6e6dc;
+    --nav-ativo: #eaf3d7;
+    width: 248px;
+    min-width: 248px;
+    height: 100dvh;
+    padding: 23px 14px 15px;
+    background: linear-gradient(160deg, #12382b 0%, #092b20 65%, #0a3023 100%);
+    border-right: 1px solid #174536;
+    overflow: hidden;
+}
+
+.navegacaoAtualizada .sidebar .logo {
+    padding-inline: 10px;
+    text-decoration: none;
+    letter-spacing: -.025em;
+}
+
+.navegacaoAtualizada .sidebarMenu {
+    margin-top: 22px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #507360 transparent;
+    padding: 0 4px 5px 0;
+    gap: 3px;
+}
+
+.navegacaoAtualizada .sidebarMenu :is(.menuItem, summary) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 41px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--nav-texto);
+    font-size: .875rem;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.navegacaoAtualizada .sidebarMenu svg, .navAlternar svg {
+    width: 17px;
+    height: 17px;
+    color: #a9cdb4;
+    flex: none;
+}
+
+.navegacaoAtualizada .sidebarMenu [data-lucide]:empty,
+.navAlternar [data-lucide]:empty { display: none; }
+
+.menuDivisao {
+    margin: 21px 0 7px;
+    padding-inline: 10px;
+    color: #a2c4ad;
+    font-size: .68rem;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.navegacaoAtualizada .sidebarMenu :is(a:hover, summary:hover),
+.navegacaoAtualizada .sidebarMenu details[open] > summary {
+    background: #1b4838;
+    color: #fff;
+}
+
+.navGrupo summary { cursor: pointer; list-style: none; }
+.navGrupo summary::-webkit-details-marker { display: none; }
+.navGrupo summary::after {
+    content: '';
+    margin-left: auto;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+}
+.navGrupo[open] > summary::after { transform: rotate(45deg) translate(-2px, -2px); }
+
+.navSubmenu {
+    margin: 5px 0 7px 18px;
+    padding: 1px 0 1px 9px;
+    border-left: 1px solid #436759;
+}
+
+.navRegistro {
+    display: block;
+    padding: 7px 9px;
+    color: #c2d8c9;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: .81rem;
+    line-height: 1.35;
+}
+
+.navModuloLink {
+    margin-top: 4px;
+    color: #a5c8af;
+}
+
+.navegacaoAtualizada .sidebarMenu [aria-current="page"] {
+    color: var(--nav-ativo);
+    background: #234d39;
+    box-shadow: inset 3px 0 #bfdc79;
+    font-weight: 700;
+}
+
+.navRelacionado { color: var(--nav-ativo); background: #204638; }
+
+.navegacaoAtualizada .sidebar :focus-visible {
+    outline: 2px solid #c6e384;
+    outline-offset: -2px;
+}
+
+.navegacaoAtualizada .sidebarUser {
+    margin-top: 13px;
+    padding: 10px;
+    background: #153d30;
+    border: 1px solid #2b5345;
+}
+.navegacaoAtualizada .userAvatar { flex: none; background: #d5e7a7; }
+.navegacaoAtualizada .userInfo { min-width: 0; overflow-wrap: anywhere; }
+.navegacaoAtualizada .userInfo span { color: #bbd1c2; }
+.navAlternar { display: none; }
+
+.navegacaoAtualizada .dashTitleSection h1 {
+    color: #182c21;
+    font-size: clamp(1.7rem, 3vw, 2.15rem);
+    letter-spacing: -.035em;
+}
+.navegacaoAtualizada .cardMetrica { border-color: #dfe7df; box-shadow: 0 2px 6px #182f2208; }
+.painelFazenda .dashTitleSection .agroAcoes { margin-block-end: .65rem; }
+
+.paginaRegistros .dashboardContainer {
+    width: min(100%, 86rem);
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.cabecalhoRegistros {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding: .85rem clamp(1rem, 3vw, 2.5rem);
+    background: #fff;
+    border-bottom: 1px solid #dfe7df;
+}
+.voltarPainel, .seletorRegistros { display: inline-flex; align-items: center; gap: .55rem; }
+.voltarPainel { color: #285139; text-decoration: none; font-size: .9rem; font-weight: 650; }
+.voltarPainel:hover { text-decoration: underline; }
+.voltarPainel span { font-size: 1.2rem; }
+.seletorRegistros { font-size: .8rem; font-weight: 650; color: #496053; }
+.seletorRegistros select { max-width: min(46vw, 18rem); border-radius: .5rem; }
+
+.cabecalhoLista {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: .85rem;
+    flex-wrap: wrap;
+    margin-block-end: 1.35rem;
+}
+.cabecalhoLista h1 { color: #182c21; font-size: clamp(1.85rem, 4vw, 2.65rem); letter-spacing: -.05em; }
+.trilhaRegistros { margin: 0 0 .3rem; font-size: .85rem; }
+.trilhaRegistros a { color: #3f624c; text-underline-offset: 3px; }
+.acaoCadastro {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .65rem 1rem;
+    background: #215d3d;
+    color: #fff;
+    box-shadow: 0 2px 5px #173b2426;
+    border: 1px solid #215d3d;
+    border-radius: .55rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.acaoCadastro:hover { background: #16492e; }
+.registrosPainel {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #dbe6dc;
+    border-radius: .8rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px #1932230a;
+}
+#estadoRegistro { color: #53675b; margin-bottom: .8rem; }
+#estadoRegistro:empty { display: none; }
+.registrosPainel > nav { margin: 0; padding: .75rem 1rem; justify-content: flex-end; font-size: .86rem; }
+.registrosPainel > nav button:disabled { opacity: .55; cursor: default; }
+
+.diretorioRegistros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; align-items: start; }
+.diretorioRegistros section { background: #fff; border: 1px solid #dbe6dc; border-radius: .75rem; padding: .8rem; }
+.diretorioRegistros h2 { color: #234b35; font-size: 1rem; padding: .4rem .55rem .75rem; }
+.diretorioRegistros a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    border-top: 1px solid #eaf0ea;
+    color: #294a37;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: .65rem .55rem;
+}
+.diretorioRegistros a:hover { background: #edf4ee; border-radius: .4rem; }
+
+.agroEditar label { display: grid; gap: .35rem; }
+.agroEditar select, .agroEditar input:not([type=checkbox]), .agroEditar textarea {
+    max-width: 100%;
+    min-width: 0;
+    padding: .55rem .65rem;
+    font: inherit;
+    border: 1px solid #b8cabe;
+    border-radius: .4rem;
+    background: #fff;
+    color: #203c2b;
+}
+.agroEditar .botaoC { align-self: end; display: inline-block; width: auto; text-decoration: none; margin: 0; }
+.agroTabela { max-width: 100%; overflow-x: auto; margin-block: .7rem; }
+.registrosPainel .agroTabela { margin: 0; }
+.agroTabela table { width: 100%; border-collapse: collapse; text-align: left; font-size: .89rem; }
+.agroTabela th, .agroTabela td { border-bottom: 1px solid #e6eee7; padding: .8rem .85rem; vertical-align: middle; }
+.agroTabela th { background: #edf4ef; color: #335740; white-space: nowrap; }
+.agroTabela tbody tr:nth-child(even) { background: #f9fbf9; }
+.agroTabela tbody tr:hover { background: #f1f7f2; }
+.registrosPainel .agroTabela td:first-child { font-variant-numeric: tabular-nums; color: #536f5f; }
+.agroTabela .registroVazio { text-align: center; padding-block: 2.4rem; }
+.agroTabela .tabelaComAcoes { border-collapse: separate; border-spacing: 0; }
+.tabelaComAcoes tbody tr { --fundo-linha: #fff; }
+.tabelaComAcoes tbody tr:nth-child(even) { --fundo-linha: #f9fbf9; }
+.tabelaComAcoes tbody tr:hover { --fundo-linha: #f1f7f2; }
+.tabelaComAcoes tbody tr:last-child td { border-bottom: 0; }
+.agroTabela .colunaAcoes {
+    position: sticky;
+    inset-inline-end: 0;
+    z-index: 1;
+    width: 1%;
+    white-space: nowrap;
+    text-align: end;
+    border-inline-start: 1px solid #dbe7dd;
+    box-shadow: -4px 0 7px -5px #264a35aa;
+}
+.agroTabela td.colunaAcoes { background: var(--fundo-linha); }
+.acoesRegistro { margin: 0; flex-wrap: nowrap; justify-content: flex-end; }
+.indicadorRegistro { display: inline-block; padding: .23rem .52rem; border-radius: 1rem; background: #edf1ee; color: #495f51; font-weight: 650; white-space: nowrap; }
+.indicadorRegistro[data-ativo="true"] { background: #e5f2dd; color: #305d36; }
+
+@media (max-width: 780px) {
+    .principalBody.navegacaoAtualizada { display: block; }
+    .navegacaoAtualizada .mainContent { height: auto; }
+    .navegacaoAtualizada .dashboardContainer { padding: 16px; }
+    .navegacaoAtualizada .topHeader {
+        height: auto;
+        min-height: 58px;
+        padding: 10px 16px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .navegacaoAtualizada .sidebar {
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        position: static;
+        overflow: visible;
+        padding: 12px 14px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0 .5rem;
+    }
+
+    .navegacaoAtualizada .sidebar .logo { padding-inline: 0; }
+
+    .navegacaoAtualizada .sidebarMenu {
+        grid-column: 1 / -1;
+        flex-direction: column;
+        margin-top: .65rem;
+        max-height: 57dvh;
+        overflow: auto;
+        display: none;
+    }
+    .navegacaoAtualizada .sidebarMenu.navAberta { display: flex; }
+    .navegacaoAtualizada .sidebarMenu a { white-space: normal; }
+    .navegacaoAtualizada .sidebarUser { grid-column: 1 / -1; }
+    .navegacaoAtualizada .navAlternar {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        border: 1px solid #527361;
+        border-radius: .55rem;
+        background: #1b4838;
+        color: #fff;
+        padding: .5rem .75rem;
+        font: inherit;
+        font-size: .85rem;
+        cursor: pointer;
+    }
+}
+
+@media (max-width: 520px) {
+    .registrosPainel .agroTabela th, .registrosPainel .agroTabela td { padding-inline: .65rem; }
+    .navegacaoAtualizada .sidebarUser { padding: 7px 9px; }
+}
+
+@media print {
+    .navegacaoAtualizada .sidebar { display: none; }
+}
+
+.agroDialog dl { display: grid; grid-template-columns: minmax(6.5rem, max-content) minmax(0, 1fr); gap: .45rem 1rem; margin-block: 1rem; }
+.agroDialog dt { font-weight: 650; }
+.agroDialog dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.relacoesRegistro { display: grid; gap: .9rem; }
+.agroEditar { display: grid; gap: .7rem; margin-block: 1rem; }
+.agroEditar textarea { min-height: 4.5rem; resize: vertical; }
+
+@media (max-width: 540px) {
+    .agroDialog dl { grid-template-columns: 1fr; gap: .2rem; }
+    .agroDialog dd + dt { margin-top: .35rem; }
+}
+
+/* Campos e estados de interação compartilhados pelos formulários oficiais. */
+:where(.formCadastroPropriedade, .agroPanel, .agroEditar, .cadastro) {
+    --campo-fundo: #fbfdfa;
+    --campo-borda: #c9d9ce;
+    --campo-ativo: #4a8061;
+    --campo-texto: #203d2e;
+}
+
+.formCadastroPropriedade { gap: 1.25rem; }
+.linhaForm { gap: clamp(1rem, 2.1vw, 1.75rem); }
+.linhaForm label { min-width: 0; gap: .5rem; }
+.agroMod .agroPanel { padding: clamp(1.1rem, 2.25vw, 1.85rem); }
+.agroMod .agroPanel h2 { margin-bottom: 1.25rem; }
+.agroMod .agroFields { gap: 1.25rem clamp(1rem, 2.1vw, 1.75rem); }
+.agroMod .agroFields label, .agroEditar label { gap: .5rem; }
+.agroEditar { gap: 1rem; }
+.campoOpcional { font-size: .78rem; color: #607568; font-weight: 500; }
+
+:is(.formCadastroPropriedade, .agroPanel, .agroEditar, .cadastro)
+:is(input:not([type=checkbox],[type=radio],[type=hidden],[type=button],[type=submit]), select, textarea) {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    height: auto;
+    padding: .67rem .88rem;
+    background-color: var(--campo-fundo);
+    border: 1px solid var(--campo-borda);
+    border-radius: .65rem;
+    color: var(--campo-texto);
+    font: inherit;
+    font-size: .94rem;
+    font-weight: 400;
+    transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+:is(.formCadastroPropriedade, .agroPanel, .agroEditar, .cadastro) select:not([multiple]) {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%233d624d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right .75rem center;
+    padding-right: 2.25rem;
+    cursor: pointer;
+}
+:is(.formCadastroPropriedade, .agroPanel, .agroEditar, .cadastro) textarea { min-height: 6rem; resize: vertical; }
+:is(.formCadastroPropriedade, .agroPanel, .agroEditar, .cadastro) input::placeholder { color: #617568; }
+:is(.formCadastroPropriedade, .agroPanel, .agroEditar, .cadastro) :is(input, select, textarea):enabled:not([readonly]):hover {
+    border-color: #8ead9a;
+}
+:is(.formCadastroPropriedade, .agroPanel, .agroEditar, .cadastro) :is(input, select, textarea):focus-visible {
+    outline: 2px solid var(--campo-ativo);
+    outline-offset: 2px;
+    border-color: var(--campo-ativo);
+    background-color: #fff;
+}
+:is(.formCadastroPropriedade, .agroPanel, .agroEditar, .cadastro) :is(input, select, textarea):disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+:is(.formCadastroPropriedade, .agroPanel, .agroDialog, .cadastro) :is([type=checkbox], [type=radio]) {
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: #286244;
+    flex: none;
+}
+
+:is(#fazendasConta, .grupoFormulario) {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid #d4e2d7;
+    border-radius: .75rem;
+    padding: .8rem 1rem 1rem;
+    background: #f6faf5;
+}
+#fazendasConta { margin-top: 1.25rem; }
+:is(#fazendasConta, .grupoFormulario) legend { padding-inline: .5rem; color: #2c5540; font-size: .9rem; font-weight: 700; }
+#fazendasConta label, .alternativaCampo { display: flex; align-items: center; gap: .55rem; font-size: .9rem; color: #294737; }
+#fazendasConta label + label, .grupoFormulario .linhaForm + .linhaForm { margin-top: .65rem; }
+#cadastrarUsuario .agroNote { margin-top: 1rem; color: #476353; }
+#cadastrarUsuario .agroStatus { margin-top: .85rem; }
+.botoesAcao > .botaoC { width: auto; margin: 0; min-height: 42px; }
+
+:is(.botaoC, .agroBtn, .btnCancelar, .btnSecundario, .acaoCadastro, .fecharModal) {
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease,
+                box-shadow .18s ease, transform .18s ease;
+}
+@media (hover: hover) {
+    :is(.botaoC, .agroBtn, .btnCancelar, .btnSecundario, .acaoCadastro, .fecharModal):not(:disabled):hover {
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px #173e2420;
+    }
+}
+:is(.botaoC, .agroBtn, .btnCancelar, .btnSecundario, .acaoCadastro, .fecharModal):not(:disabled):active {
+    transform: translateY(0);
+}
+
+.agroToast { animation: agroToastEntrar .24s ease-out both; }
+.agroToast.agroToastSaindo { animation: agroToastSair .2s ease-in both; }
+.agroToast button { border-radius: .35rem; min-width: 1.65rem; min-height: 1.65rem; }
+.agroToast button:hover { background: #e9f0eb; }
+@keyframes agroToastEntrar {
+    from { opacity: 0; transform: translateX(.85rem) translateY(-.25rem); }
+    to { opacity: 1; transform: translateX(0) translateY(0); }
+}
+@keyframes agroToastSair {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(.65rem); }
+}
+
+.agroDialog[open] { animation: agroDialogEntrar .2s ease-out; }
+.agroDialog::backdrop { animation: agroFundoEntrar .2s ease-out both; }
+@keyframes agroDialogEntrar {
+    from { opacity: 0; transform: translateY(.55rem) scale(.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes agroFundoEntrar { from { opacity: 0; } to { opacity: 1; } }
+.cabecalhoModal {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fff;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .8rem;
+    padding-bottom: .8rem;
+    margin-bottom: .7rem;
+    border-bottom: 1px solid #e3ede5;
+}
+.cabecalhoModal h2 { margin: 0; overflow-wrap: anywhere; }
+.fecharModal {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: #f0f6f0;
+    border: 1px solid #d5e4d7;
+    border-radius: .55rem;
+    color: #305642;
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.fecharModal:hover { background: #e4efe5; }
+.fecharModal:focus-visible, .agroToast button:focus-visible { outline: 2px solid #356c4d; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .agroToast, .agroToast.agroToastSaindo, .agroDialog[open], .agroDialog::backdrop { animation: none; }
+    .agroToast.agroToastSaindo { opacity: 0; }
+    :is(input, select, textarea, .botaoC, .agroBtn, .btnCancelar, .btnSecundario, .acaoCadastro, .fecharModal) {
+        transition: none;
+    }
+    :is(.botaoC, .agroBtn, .btnCancelar, .btnSecundario, .acaoCadastro, .fecharModal):hover { transform: none; }
+}
+
+.atalhoConta.btnIcon {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    color: #28533d;
+    background: #f3f8f3;
+    border-color: #d8e6db;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.atalhoConta.btnIcon:hover { background: #e2efe5; border-color: #accab5; color: #193e2a; }
+.atalhosOperacoes { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+.botaoAcaoRegistro[data-acao="detalhes"] { --acao-cor: #225944; --acao-fundo: #e7f3ec; --acao-hover: #d0e9d9; }
+.botaoAcaoRegistro[data-acao="editar"] { --acao-cor: #225479; --acao-fundo: #e7f1fa; --acao-hover: #d2e6f6; }
+:is(.botaoAcaoRegistro, .confirmarRegistro)[data-acao="excluir"] {
+    --acao-cor: #8a3034; --acao-fundo: #fae9e9; --acao-hover: #f5d6d7; --confirmar-fundo: #9a373b;
+}
+:is(.botaoAcaoRegistro, .confirmarRegistro):is([data-acao="desativar"], [data-acao="inativar"], [data-acao="baixar"], [data-acao="encerrar"]) {
+    --acao-cor: #795014; --acao-fundo: #fff3dc; --acao-hover: #f8e5bb; --confirmar-fundo: #80551b;
+}
+.botaoAcaoRegistro {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--acao-cor) 30%, var(--acao-fundo));
+    border-radius: .55rem;
+    background: var(--acao-fundo);
+    color: var(--acao-cor);
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.botaoAcaoRegistro svg { width: 18px; height: 18px; }
+.botaoAcaoRegistro:enabled:hover {
+    background: var(--acao-hover);
+    border-color: color-mix(in srgb, var(--acao-cor) 52%, var(--acao-fundo));
+    transform: translateY(-2px);
+    box-shadow: 0 3px 9px #193a2520;
+}
+.botaoAcaoRegistro:enabled:active { transform: scale(.96); }
+.botaoAcaoRegistro:disabled { opacity: .55; cursor: wait; }
+:is(.botaoAcaoRegistro, .atalhoConta, .confirmarRegistro):focus-visible {
+    outline: 2px solid #367253;
+    outline-offset: 2px;
+}
+
+.confirmacaoRegistro { width: min(29rem, calc(100% - 2rem)); }
+.confirmacaoRegistro h2 { font-size: 1.25rem; }
+.confirmacaoRegistro p { line-height: 1.5; margin: .85rem 0; overflow-wrap: anywhere; }
+.confirmacaoRegistro .consequenciaRegistro { color: #5b6d62; font-size: .9rem; }
+.confirmacaoRegistro .agroAcoes { justify-content: flex-end; margin-top: 1.3rem; }
+.confirmarRegistro {
+    border: 1px solid transparent;
+    border-radius: .55rem;
+    background: var(--confirmar-fundo);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    padding: .6rem .9rem;
+    cursor: pointer;
+    transition: filter .18s ease, box-shadow .18s ease;
+}
+.confirmarRegistro:hover { filter: brightness(.9); box-shadow: 0 3px 8px #3d2a2229; }
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.botaoAcaoRegistro, .atalhoConta, .confirmarRegistro) { transition: none; }
+    .botaoAcaoRegistro:enabled:is(:hover, :active) { transform: none; }
+}
+
+.confirmacaoRegistro .campoMotivoBaixa { display: grid; gap: .4rem; margin-block: 1rem; font-weight: 600; }
+
+.paginaPerfil .agroPanel { max-width: 58rem; }
+#meuPerfil fieldset + fieldset { margin-top: 1.2rem; }
+#meuPerfil fieldset .campoOpcional { line-height: 1.4; }
+.matrizPermissoes .agroFields { grid-template-columns: minmax(0, 20rem); }
+.matrizPermissoes .agroTabela { margin-block: 1.2rem; }
+.matrizPermissoes .agroTabela th[scope=row] { background: transparent; white-space: normal; }
+.matrizPermissoes .agroTabela thead th:nth-child(n+3),
+.matrizPermissoes .agroTabela tbody td:nth-child(n+3) { text-align: center; }
+
+:root {
+    --sombra-painel: 0 1px 3px #17352214, 0 7px 20px #17352212;
+}
+
+:is(.cardSecao, .cardMetrica, .agroPanel, .registrosPainel, .diretorioRegistros section) {
+    box-shadow: var(--sombra-painel);
+}
+
+#conteudoDetalhes .agroTabela {
+    border: 1px solid #dbe6dc;
+    border-radius: .65rem;
+    box-shadow: var(--sombra-painel);
+}
+
+.agroDialog {
+    box-shadow: 0 12px 38px #152c2166, 0 2px 6px #152c2122;
+}
+
+:is(.botaoAcaoRegistro, .confirmarRegistro)[data-acao="reativar"] {
+    --acao-cor: #20623e;
+    --acao-fundo: #e5f4e8;
+    --acao-hover: #ccebd3;
+    --confirmar-fundo: #20623e;
+}
+
+.dicaUnidade {
+    display: inline-block;
+    margin-inline-start: .4em;
+    font-size: .78em;
+    font-weight: 650;
+    color: #426750;
+}
+
+.atalhoSair {
+    width: auto;
+    padding-inline: .65rem;
+    gap: .35rem;
+    text-decoration: none;
+    font-weight: 650;
+}
+
+.atalhoSair svg { flex: 0 0 18px; }
+.navSair { margin-block-start: .6rem; }
+
+@media (max-width: 640px) {
+    .atalhoSair span { display: none; }
+}
