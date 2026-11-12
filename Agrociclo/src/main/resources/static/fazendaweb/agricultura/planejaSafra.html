@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 🌱 AgroCiclo </title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="principalBody">
+
+    <aside class="sidebar">
+        <div class="logo">
+                <img src="../imagens/logo-broto.svg" alt="" width="32" height="32">
+                AgroCiclo
+        </div>
+       <nav class="sidebarMenu">
+            <span class="menuCategoria">VISÃO GERAL</span>
+            <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
+
+            <span class="menuCategoria">CADASTROS GERAIS</span>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+
+            <span class="menuCategoria">AGRICULTURA</span>
+            <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
+
+            <span class="menuCategoria">PECUÁRIA</span>
+            <a href="../pecuria/pecuaria.html" class="menuItem"><i data-lucide="beef"></i> Pecuária</a>
+
+            <span class="menuCategoria">SANIDADE ANIMAL</span>
+            <a href="../sanidadeAnimal/sanidadeAnimal.html" class="menuItem"><i data-lucide="plus-square"></i> Sanidade animal</a>
+
+            <span class="menuCategoria">ESTOQUE E COMPRAS</span>
+            <a href="../estoqueCompra/estoqueCompras.html" class="menuItem"><i data-lucide="boxes"></i> Estoque e compras</a>
+
+            <span class="menuCategoria">PESSOAS E TAREFAS</span>
+            <a href="../pessoaTarefa/pessoaTarefa.html" class="menuItem"><i data-lucide="users"></i> Pessoas e tarefas</a>
+
+            <span class="menuCategoria">MAQUINÁRIO E FROTA</span>
+            <a href="../maquinarioFrota/maquinarioFrota.html" class="menuItem"><i data-lucide="truck"></i> Maquinário e frota</a>
+
+            <span class="menuCategoria">FINANCEIRO</span>
+            <a href="../financeiro/financeiro.html" class="menuItem"><i data-lucide="dollar-sign"></i> Financeiro</a>
+
+            <span class="menuCategoria">RELATÓRIOS E ALERTAS</span>
+            <a href="../relatorioAlerta/relatorioAlerta.html" class="menuItem"><i data-lucide="bar-chart-2"></i> Relatórios e alertas</a>
+
+            <span class="menuCategoria">ACESSO E SEGURANÇA</span>
+            <a href="../acessoSeguranca/acessoSeguranca.html" class="menuItem"><i data-lucide="shield"></i> Acesso e segurança</a>
+        </nav>
+
+        <div class="sidebarUser">
+            <div class="userAvatar">L</div>
+            <div class="userInfo">
+                <strong>Proprietário</strong>
+                <span>Carregando propriedade…</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="mainContent">
+        <header class="topHeader">
+            <div class="breadcrumb">
+                AgroCiclo / Agricultura / <strong>Planejar safra</strong>
+            </div>
+            <div class="topActions">
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
+                <button class="btnIcon"><i data-lucide="bell"></i></button>
+                <button class="btnIcon"><i data-lucide="user"></i></button>
+            </div>
+        </header>
+
+        <main class="dashboardContainer">
+            <div class="dashTitleSection">
+                <div>
+                    <span class="tagVerde">AGRICULTURA</span>
+                    <h1>Planejar safra</h1>
+                    <p>O planeamento não representa execução nem baixa de estoque.</p>
+                </div>
+                <button class="btnSecundario" onclick="window.location.href='agricultura.html'">Voltar ao painel</button>
+            </div>
+
+            <section class="cardSecao" id="cadastrarSafra"><div class="cardSecaoHeader"><h3>Cadastro da safra</h3></div><form class="formCadastroPropriedade" data-operacao="/api/safras" data-method="POST" ><div class="linhaForm"><label>Talhão<select class="selectForm" name="codTalhao" data-ref="/api/talhoes" data-id="talhaoId" data-label="identificacao" required><option value="">Selecione...</option></select></label><label>Identificação<input type="text" name="identificacao" required></label></div><div class="linhaForm"><label>Cultura<input type="text" name="cultura" required></label><label>Variedade<input type="text" name="variedade"></label></div><div class="linhaForm"><label>Início<input type="date" name="dtaInicio" required></label><label>Fim previsto<input type="date" name="dtaFimPrevista"></label></div><div class="linhaForm"><label>Área plantada (ha)<input type="number" name="areaPlantadaHa" step="any" min="0" required></label><label>Observações<input type="text" name="observacoes"></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/safras" aria-live="polite"></div></div></section><section class="cardSecao" id="cadastrarPlano"><div class="cardSecaoHeader"><h3>Planejamento de manejo</h3></div><form class="formCadastroPropriedade" data-operacao="/api/planos-manejo" data-method="POST" ><div class="linhaForm"><label>Safra<select class="selectForm" name="codSafra" data-ref="/api/safras/opcoes" data-id="safraId" data-label="identificacao" required><option value="">Selecione...</option></select></label><label>Operações planejadas<input type="text" name="operacoes" required></label></div><div class="linhaForm"><label>Início<input type="date" name="dtaInicio" required></label><label>Fim<input type="date" name="dtaFim" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/planos-manejo" aria-live="polite"></div></div></section><section class="cardSecao"><div class="cardSecaoHeader"><h3>Revisar planejamento</h3></div><form class="formCadastroPropriedade" data-operacao="/api/planos-manejo/atualizar/{planoId}" data-method="PUT" ><div class="linhaForm"><label>Plano a revisar<select class="selectForm" name="planoId" data-ref="/api/planos-manejo" data-id="planoManejoId" data-label="operacoes" required><option value="">Selecione...</option></select></label><label>Safra<select class="selectForm" name="codSafra" data-ref="/api/safras/opcoes" data-id="safraId" data-label="identificacao" required><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Operações planejadas<input type="text" name="operacoes" required></label><label>Início<input type="date" name="dtaInicio" required></label></div><div class="linhaForm"><label>Fim<input type="date" name="dtaFim" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/versoes-planejamento" aria-live="polite"></div></div></section>
+        </main>
+    </div>
+    <script>window.lucide?.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
+</body>
+</html>
