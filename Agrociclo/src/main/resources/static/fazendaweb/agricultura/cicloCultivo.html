@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 🌱 AgroCiclo </title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="principalBody">
+
+    <aside class="sidebar">
+        <div class="logo">
+                <img src="../imagens/logo-broto.svg" alt="" width="32" height="32">
+                AgroCiclo
+        </div>
+        <nav class="sidebarMenu">
+            <span class="menuCategoria">VISÃO GERAL</span>
+            <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
+
+            <span class="menuCategoria">CADASTROS GERAIS</span>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+
+            <span class="menuCategoria">AGRICULTURA</span>
+            <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
+
+            <span class="menuCategoria">PECUÁRIA</span>
+            <a href="../pecuria/pecuaria.html" class="menuItem"><i data-lucide="beef"></i> Pecuária</a>
+
+            <span class="menuCategoria">SANIDADE ANIMAL</span>
+            <a href="../sanidadeAnimal/sanidadeAnimal.html" class="menuItem"><i data-lucide="plus-square"></i> Sanidade animal</a>
+
+            <span class="menuCategoria">ESTOQUE E COMPRAS</span>
+            <a href="../estoqueCompra/estoqueCompras.html" class="menuItem"><i data-lucide="boxes"></i> Estoque e compras</a>
+
+            <span class="menuCategoria">PESSOAS E TAREFAS</span>
+            <a href="../pessoaTarefa/pessoaTarefa.html" class="menuItem"><i data-lucide="users"></i> Pessoas e tarefas</a>
+
+            <span class="menuCategoria">MAQUINÁRIO E FROTA</span>
+            <a href="../maquinarioFrota/maquinarioFrota.html" class="menuItem"><i data-lucide="truck"></i> Maquinário e frota</a>
+
+            <span class="menuCategoria">FINANCEIRO</span>
+            <a href="../financeiro/financeiro.html" class="menuItem"><i data-lucide="dollar-sign"></i> Financeiro</a>
+
+            <span class="menuCategoria">RELATÓRIOS E ALERTAS</span>
+            <a href="../relatorioAlerta/relatorioAlerta.html" class="menuItem"><i data-lucide="bar-chart-2"></i> Relatórios e alertas</a>
+
+            <span class="menuCategoria">ACESSO E SEGURANÇA</span>
+            <a href="../acessoSeguranca/acessoSeguranca.html" class="menuItem"><i data-lucide="shield"></i> Acesso e segurança</a>
+        </nav>
+        
+        <div class="sidebarUser">
+            <div class="userAvatar">L</div>
+            <div class="userInfo">
+                <strong>Proprietário</strong>
+                <span>Carregando propriedade…</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="mainContent">
+        <header class="topHeader">
+            <div class="breadcrumb">
+                AgroCiclo / Agricultura / <strong>Registrar ciclo de cultivo</strong>
+            </div>
+            <div class="topActions">
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
+                <button class="btnIcon"><i data-lucide="bell"></i></button>
+                <button class="btnIcon"><i data-lucide="user"></i></button>
+            </div>
+        </header>
+
+        <main class="dashboardContainer">
+            <div class="dashTitleSection">
+                <div>
+                    <span class="tagVerde">AGRICULTURA</span>
+                    <h1>Registrar ciclo de cultivo</h1>
+                    <p>O ciclo acompanha a sequência operacional de preparo, plantio e condução.</p>
+                </div>
+                <button class="btnSecundario" onclick="window.location.href='agricultura.html'">Voltar ao painel</button>
+            </div>
+
+            <section class="cardSecao">
+                <div class="cardSecaoHeader"><h3>Etapa do ciclo</h3></div>
+                <form class="formCadastroPropriedade" data-operacao="/api/etapas-cultivo" data-method="POST">
+                    <label class="alternativaCampo">
+                        <input type="checkbox" data-iniciar-ciclo> Iniciar um ciclo para uma nova safra
+                    </label>
+                    <div class="linhaForm">
+                        <label data-safra-existente>Safra
+                            <select name="codSafra" data-ref="/api/safras/opcoes" data-id="safraId"
+                                    data-label="identificacao" required><option value="">Selecione...</option></select>
+                        </label>
+                        <label>Etapa
+                            <select name="etapa" required>
+                                <option value="">Selecione...</option>
+                                <option value="PREPARO">Preparo</option>
+                                <option value="PLANTIO">Plantio</option>
+                                <option value="COLHEITA">Colheita</option>
+                                <option value="ENCERRAMENTO">Encerramento</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="linhaForm">
+                        <label>Data da operação <input type="date" name="dtaOperacao" data-past required></label>
+                        <label>Observações da etapa <input type="text" name="observacoes"></label>
+                    </div>
+                    <fieldset class="grupoFormulario" data-nova-safra hidden disabled>
+                        <legend>Dados da nova safra</legend>
+                        <div class="linhaForm">
+                            <label>Talhão
+                                <select name="codTalhao" data-ref="/api/talhoes" data-id="talhaoId"
+                                        data-label="identificacao" required><option value="">Selecione...</option></select>
+                            </label>
+                            <label>Identificação <input type="text" name="identificacao" required></label>
+                        </div>
+                        <div class="linhaForm">
+                            <label>Cultura <input type="text" name="cultura" required></label>
+                            <label>Variedade <input type="text" name="variedade"></label>
+                        </div>
+                        <div class="linhaForm">
+                            <label>Área plantada (ha) <input type="number" name="areaPlantadaHa" min="0.0001" step="any" required></label>
+                            <label>Data prevista de término <input type="date" name="dtaFimPrevista"></label>
+                        </div>
+                    </fieldset>
+                    <div class="botoesAcao"><button type="submit" class="botaoC">Confirmar</button></div>
+                    <div data-resultado aria-live="polite"></div>
+                </form>
+                <div class="formCadastroPropriedade">
+                    <h3>Registros da fazenda</h3>
+                    <div data-historico="/api/etapas-cultivo" aria-live="polite"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>window.lucide?.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
+</body>
+</html>
