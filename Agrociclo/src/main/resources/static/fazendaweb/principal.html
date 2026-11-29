@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 🌱 AgroCiclo </title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="principalBody agroMod painelFazenda">
+
+    <aside class="sidebar">
+        <div class="logo">
+                <img src="imagens/logo-broto.svg" alt="" width="32" height="32">
+                AgroCiclo
+        </div>
+
+        <nav class="sidebarMenu">
+            <span class="menuCategoria">VISÃO GERAL</span>
+            <a href="principal.html" class="menuItem active"><i data-lucide="layout-dashboard"></i> Visão geral</a>
+
+            <span class="menuCategoria">CADASTROS GERAIS</span>
+            <a href="cadastroGerais/cadastroGerais.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
+
+            <span class="menuCategoria">AGRICULTURA</span>
+            <a href="agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
+
+            <span class="menuCategoria">PECUÁRIA</span>
+            <a href="pecuria/pecuaria.html" class="menuItem"><i data-lucide="beef"></i> Pecuária</a>
+
+            <span class="menuCategoria">SANIDADE ANIMAL</span>
+            <a href="sanidadeAnimal/sanidadeAnimal.html" class="menuItem"><i data-lucide="plus-square"></i> Sanidade animal</a>
+
+            <span class="menuCategoria">ESTOQUE E COMPRAS</span>
+            <a href="estoqueCompra/estoqueCompras.html" class="menuItem"><i data-lucide="boxes"></i> Estoque e compras</a>
+
+            <span class="menuCategoria">PESSOAS E TAREFAS</span>
+            <a href="pessoaTarefa/pessoaTarefa.html" class="menuItem"><i data-lucide="users"></i> Pessoas e tarefas</a>
+
+            <span class="menuCategoria">MAQUINÁRIO E FROTA</span>
+            <a href="maquinarioFrota/maquinarioFrota.html" class="menuItem"><i data-lucide="truck"></i> Maquinário e frota</a>
+
+            <span class="menuCategoria">FINANCEIRO</span>
+            <a href="financeiro/financeiro.html" class="menuItem"><i data-lucide="dollar-sign"></i> Financeiro</a>
+
+            <span class="menuCategoria">RELATÓRIOS E ALERTAS</span>
+            <a href="relatorioAlerta/relatorioAlerta.html" class="menuItem"><i data-lucide="bar-chart-2"></i> Relatórios e alertas</a>
+
+            <span class="menuCategoria">ACESSO E SEGURANÇA</span>
+            <a href="acessoSeguranca/acessoSeguranca.html" class="menuItem"><i data-lucide="shield"></i> Acesso e segurança</a>
+        </nav>
+
+        <div class="sidebarUser">
+            <div class="userAvatar">L</div>
+            <div class="userInfo">
+                <strong>Carregando sessão…</strong>
+                <span>Carregando fazenda…</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="mainContent">
+        
+        
+        <header class="topHeader">
+            <div class="breadcrumb">
+                AgroCiclo / Visão geral / <strong>Painel da fazenda</strong>
+            </div>
+            <div class="topActions">
+                <select class="selectFazenda">
+                    <option>Carregando fazenda…</option>
+                </select>
+                <a class="btnIcon" data-alertas hidden href="relatorioAlerta/centralAlertas.html" aria-label="Central de alertas"><i data-lucide="bell"></i></a>
+                <a class="btnIcon" href="acessoSeguranca/acessoSeguranca.html" aria-label="Acesso e segurança"><i data-lucide="user"></i></a>
+            </div>
+        </header>
+
+        <main class="dashboardContainer">
+            <div class="dashTitleSection">
+                <div>
+                    <span class="tagVerde">VISÃO GERAL</span>
+                    <h1>Painel da fazenda</h1>
+                    <div class="agroAcoes"><a class="btnCancelar" href="/fazendaweb/cadastros.html">Consultar registros</a>
+                    <a class="btnCancelar" data-consulta-proprietario href="cadastroGerais/cadastrarFuncionanrio.html" hidden>Cadastrar funcionário</a>
+                    <a class="btnCancelar" data-consulta-proprietario href="acessoSeguranca/cadastrarUsuario.html" hidden>Criar acesso de funcionário</a></div>
+                    <p>Resumo operacional da propriedade e atalhos para os principais módulos.</p>
+                </div>
+            </div>
+
+            <p id="estadoPainel" class="cardSub estadoPainel" role="status">Carregando indicadores…</p>
+
+            <div class="cardsGrid">
+                <div class="cardMetrica">
+                    <div class="cardMetricaHeader">
+                        <span>Talhões cadastrados</span>
+                        <i data-lucide="tree-pine"></i>
+                    </div>
+                    <h2 id="totalTalhoes">—</h2>
+                    <p class="cardSub" id="totalSafras"></p>
+                </div>
+
+                <div class="cardMetrica">
+                    <div class="cardMetricaHeader">
+                        <span>Animais cadastrados</span>
+                        <i data-lucide="bird"></i>
+                    </div>
+                    <h2 id="totalAnimais">—</h2>
+                    <p class="cardSub" id="totalLotes"></p>
+                </div>
+
+                <div class="cardMetrica">
+                    <div class="cardMetricaHeader">
+                        <span>Itens em estoque</span>
+                        <i data-lucide="layers"></i>
+                    </div>
+                    <h2 id="totalEstoque">—</h2>
+                    <p class="cardSub" id="totalEstoqueBaixo"></p>
+                </div>
+
+                <div class="cardMetrica">
+                    <div class="cardMetricaHeader">
+                        <span>Tarefas pendentes</span>
+                        <i data-lucide="check-square"></i>
+                    </div>
+                    <h2 id="totalTarefas">—</h2>
+                    <p class="cardSub" id="tarefasSemana"></p>
+                </div>
+            </div>
+
+            <section class="cardSecao" id="secaoAtividade" hidden>
+                <div class="cardSecaoHeader">
+                    <h3>Visão da atividade rural</h3>
+                    <span class="badgeIlustrativo">Últimos 7 meses</span>
+                </div>
+
+                <div class="graficoContainer" id="graficoAtividade" hidden>
+                    <div class="colunaBarras" id="barrasAtividade"></div>
+                </div>
+                <p class="legendaGrafico" id="legendaAtividade">Registros de produção agrícola e pecuária por mês.</p>
+            </section>
+
+            <section class="cardSecao" id="secaoAlertas" hidden>
+                <div class="cardSecaoHeader">
+                    <h3>Alertas recentes</h3>
+                    <a class="btnSecundario" href="relatorioAlerta/centralAlertas.html">Ver todos</a>
+                </div>
+                <p id="estadoAlertas" class="cardSub" role="status">Carregando alertas…</p>
+                <ul id="alertasPainel" class="alertasPainel" hidden></ul>
+            </section>
+        </main>
+
+    </div>
+
+    <script>
+        window.lucide?.createIcons();
+    </script>
+    <script src="js/agrociclo-api.js"></script>
+    <script src="js/modulos-api.js"></script>
+</body>
+</html>
