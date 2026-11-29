@@ -1,0 +1,1428 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[provide=*,brazilian]{babel}
+\usepackage{lmodern}\usepackage{mathptmx}\usepackage{seqsplit}
+\usepackage[expansion=false]{microtype}
+\usepackage{indentfirst}
+\usepackage{geometry}
+\geometry{top=2.5cm,bottom=2.5cm,left=3cm,right=2cm}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage{tocloft}
+\usepackage{pdfrender}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\hypersetup{hidelinks,plainpages=false,pdfpagelabels,pdftitle={AgroCiclo - Requisitos e Casos de Uso}}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlength{\emergencystretch}{2em}
+
+
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{18pt}{16pt}
+\titlespacing*{\subsection}{1.25cm}{16pt}{8pt}
+\titlespacing*{\subsubsection}{2cm}{12pt}{6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{{\footnotesize\itshape\thepage}}
+\fancypagestyle{plain}{%
+	\fancyhf{}
+	\fancyfoot[C]{{\footnotesize\itshape\thepage}}
+	\renewcommand{\headrulewidth}{0pt}
+	\renewcommand{\footrulewidth}{0pt}
+}
+
+\addto\captionsbrazilian{%
+	\renewcommand{\contentsname}{Tabela de Conteúdos}%
+	\renewcommand{\listfigurename}{Lista de Figuras}%
+	\renewcommand{\listtablename}{Lista de Quadros}%
+	\renewcommand{\tablename}{Quadro}%
+	\renewcommand{\refname}{REFERÊNCIAS}%
+}
+
+\renewcommand{\cfttoctitlefont}{\hfill\normalsize\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\normalsize\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\normalsize\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+\newcommand{\tocmedio}{\pdfrender{TextRenderingMode=FillStroke,LineWidth=0.25pt,StrokeColor=black}}
+
+\makeatletter
+\newsavebox{\tocnumbox}
+
+\renewcommand{\cftsecfont}{\normalfont\tocmedio}
+\renewcommand{\cftsecpagefont}{\normalfont\tocmedio}
+\renewcommand{\cftsecpresnum}{}
+\renewcommand{\cftsecaftersnum}{.}
+\setlength{\cftsecnumwidth}{2.4em}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftbeforesecskip}{6pt}
+
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecaftersnum}{.}
+\setlength{\cftsubsecindent}{1em}
+\setlength{\cftsubsecnumwidth}{2.6em}
+\setlength{\cftbeforesubsecskip}{2pt}
+
+\renewcommand{\cftsubsubsecfont}{\normalfont}
+\renewcommand{\cftsubsubsecpagefont}{\normalfont}
+\renewcommand{\cftsubsubsecaftersnum}{.}
+\setlength{\cftsubsubsecindent}{2.2em}
+\setlength{\cftsubsubsecnumwidth}{3.5em}
+\setlength{\cftbeforesubsubsecskip}{1pt}
+
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+
+\setcounter{tocdepth}{3}
+
+\let\l@frontmatter\l@subsection
+\makeatother
+\newcommand{\frontentry}[1]{\phantomsection\addcontentsline{toc}{frontmatter}{\hspace*{2.6em}#1}}
+\newcommand{\frontheading}[1]{\begin{center}\bfseries #1\end{center}\vspace{1em}}
+
+\renewcommand{\cftpartfont}{\normalsize\bfseries}
+\renewcommand{\cftpartpagefont}{\normalsize\bfseries}
+\renewcommand{\cftpartleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftpartindent}{0pt}
+\setlength{\cftpartnumwidth}{0pt}
+\setlength{\cftbeforepartskip}{22pt}
+
+\newcounter{futsub}
+\newcommand{\futuroline}[2]{\csname l@#1\endcsname
+	{\textcolor[gray]{0.45}{#2}}{\textcolor[gray]{0.45}{--}}}
+\newcommand{\partefutura}[1]{%
+	\addtocontents{toc}{\protect\futuroline{part}{#1}}}
+\newcommand{\secaofutura}[1]{%
+	\stepcounter{section}\setcounter{futsub}{0}%
+	\addtocontents{toc}{\protect\futuroline{section}{#1}}}
+\newcommand{\subsecaofutura}[1]{%
+	\stepcounter{futsub}%
+	\addtocontents{toc}{\protect\futuroline{subsection}%
+		{\protect\numberline{\thesection.\thefutsub}#1}}}
+
+\captionsetup{font=small,labelfont=normalfont,labelsep=endash,skip=8pt}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{6pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\fonte}[1]{\par\vspace{2pt}{\footnotesize Fonte: #1\par}}
+\newcommand{\gbar}[4]{\fill[#4] (#2-1,#1-0.3) rectangle (#3,#1+0.3);}
+
+% ---------------------------------------------------------------------------
+% Estilo das fichas de casos de uso (ambiente ucficha)
+% Aparencia: grade preta, celulas de rotulo e faixas em cinza, texto centralizado
+% em fonte sem serifa (Helvetica/Arial), cabecalho do fluxo em negrito.
+% Ajustes rapidos: \ucrotfrac (largura da coluna cinza), \ucfonte (fonte/tamanho),
+% \ucalign (\centering ou \raggedright), cor ucgray e \ucarule (espessura da linha).
+% ---------------------------------------------------------------------------
+\definecolor{ucgray}{gray}{0.72}
+\newcommand{\ucrotfrac}{0.26}% fracao da largura do texto ocupada pelo rotulo
+\newcommand{\ucfonte}{\fontfamily{phv}\fontsize{10}{12}\selectfont}
+\newcommand{\ucalign}{\centering\arraybackslash}
+\newcommand{\ucarule}{0.9pt}
+\newlength{\ucA}\newlength{\ucB}\newlength{\ucH}\newlength{\ucV}\newlength{\ucF}
+\newenvironment{ucficha}{%
+	\par\begingroup
+	\setlength{\arrayrulewidth}{\ucarule}\setlength{\tabcolsep}{4pt}%
+	\renewcommand{\arraystretch}{1.3}%
+	\setlength{\ucH}{\dimexpr(\textwidth-3\arrayrulewidth-4\tabcolsep)/2\relax}% metade
+	\setlength{\ucA}{\ucrotfrac\textwidth}% coluna do rotulo
+	\setlength{\ucB}{\dimexpr\ucH-\ucA-2\tabcolsep-\arrayrulewidth\relax}%
+	\setlength{\ucV}{\dimexpr2\ucH-\ucA\relax}% valor ao lado do rotulo
+	\setlength{\ucF}{\dimexpr2\ucH+2\tabcolsep+\arrayrulewidth\relax}% largura total
+	\longtable{|>{\ucalign\ucfonte}p{\ucA}|>{\ucalign\ucfonte}p{\ucB}|>{\ucalign\ucfonte}p{\ucH}|}%
+	\hline\endfirsthead%
+	\hline\endhead%
+}{%
+	\endlongtable\endgroup
+}
+% linha horizontal sem quebra de pagina (o \hline do longtable permite quebra)
+\newcommand{\ucnb}{\noalign{\hrule height\arrayrulewidth\penalty10000}}
+% rotulo cinza | valor
+\newcommand{\ucrow}[2]{\multicolumn{1}{|>{\ucalign\ucfonte}p{\ucA}|}{\cellcolor{ucgray}#1}%
+	& \multicolumn{2}{>{\ucalign\ucfonte}p{\ucV}|}{#2} \\ \hline}
+% faixa cinza em toda a largura
+\newcommand{\ucbanner}[1]{\multicolumn{3}{|>{\ucalign\ucfonte}p{\ucF}|}{\cellcolor{ucgray}#1} \\* \ucnb}
+% cabecalho do fluxo (em negrito)
+\newcommand{\ucheads}[2]{\multicolumn{2}{|>{\ucalign\ucfonte}p{\ucH}|}{\textbf{#1}} & \textbf{#2} \\* \ucnb}
+% passo do fluxo: ator | sistema
+\newcommand{\ucstep}[2]{\multicolumn{2}{|>{\ucalign\ucfonte}p{\ucH}|}{#1} & #2 \\ \hline}
+% linha em toda a largura (fluxos alternativos e de excecao)
+\newcommand{\ucfull}[1]{\multicolumn{3}{|>{\ucalign\ucfonte}p{\ucF}|}{#1} \\ \hline}
+
+\AtEndEnvironment{table}{\vspace{6pt}}
+
+\newcommand{\brasaoUFS}{%
+	\IfFileExists{ufs-logo.png}{%
+		\includegraphics[width=1.8cm]{ufs-logo.png}\par
+	}{\vspace{2.3cm}}%
+}
+
+\begin{document}
+	\pagenumbering{roman}
+	
+	\begin{titlepage}
+		\frontentry{Capa}
+		\centering
+		\setlength{\parindent}{0pt}
+		\brasaoUFS
+		\vspace{0.6cm}
+		
+		{\normalsize UNIVERSIDADE FEDERAL DE SERGIPE\par}
+		{\normalsize DEPARTAMENTO DE COMPUTAÇÃO\par}
+		\vspace{2.2cm}
+		
+		{\normalsize\bfseries AGROCICLO:\par}
+		\vspace{0.2cm}
+		{\normalsize SISTEMA DE GERENCIAMENTO DE FAZENDA\par}
+		
+		\vfill
+		\vspace{-0.8cm}
+		
+		{\normalsize Uma documentação de projeto apresentada por\par}
+		\vspace{0.4cm}
+		\begin{minipage}{.72\textwidth}
+			\centering
+			\normalsize
+			Alison Antônio Carvalho Silva (100\%) \\
+			Evilyn Aquino dos Santos (100\%) \\
+			Gustavo da Conceição Silva (100\%) \\
+			Lucas Thiery Oliveira dos Santos (100\%) \\
+			Marcos Antonio Santos Souza (100\%) \\
+			Nicolle Rillary Santana Silva (100\%) \\
+			Paulo Vinicius de Jesus Cunha (100\%) \\
+			Wilson Fernandes Carneiro Junior (100\%)
+		\end{minipage}\par
+		\vspace{1cm}
+		
+		{\normalsize ao Departamento de Computação,\par}
+		{\normalsize no âmbito da disciplina de\par}
+		{\normalsize Engenharia de Software (T01)\par}
+		\vspace{1cm}
+		
+		\begin{minipage}{.72\textwidth}
+			\raggedleft
+			{\normalsize\itshape Professor Dr.: Michel dos Santos Soares\par}
+		\end{minipage}\par
+		\vspace{0.8cm}
+		
+		\vfill
+		
+		{\normalsize São Cristóvão, Sergipe\par}
+		{\normalsize Novembro de 2026\par}
+		\vspace*{0.65cm}
+		\thispagestyle{empty}
+	\end{titlepage}
+	
+	\clearpage
+	\frontentry{Resumo}
+	\noindent Orientador: Professor Dr. Michel dos Santos Soares
+	
+	\vspace{1.5cm}
+	\begin{center}
+		{\bfseries Gerenciamento de Fazenda (AgroCiclo):}\\
+		Documentação de um sistema web para a gestão de propriedades rurais
+	\end{center}
+	
+	\vspace{1cm}
+	\frontheading{Resumo}
+	
+	[a definir.]
+	
+	\vspace{0.5cm}
+	\noindent\textbf{Palavras-chave:} a definir.
+	
+	\clearpage
+	\frontentry{Tabela de Conteúdos}
+	\tableofcontents
+	\thispagestyle{fancy}
+	
+	\clearpage
+	\frontentry{Lista de Figuras}
+	\listoffigures
+	\vspace{1cm}
+	\frontentry{Lista de Quadros}
+	\listoftables
+	
+	\clearpage
+	\pagenumbering{arabic}
+	
+	\clearpage
+	\phantomsection
+	\addcontentsline{toc}{part}{REQUISITOS ESPECÍFICOS}
+	\begin{center}\large\bfseries REQUISITOS ESPECÍFICOS\end{center}
+	\vspace{.7cm}
+	
+	% Requisito no formato do modelo: [ID] texto (Prioridade)
+	\newcommand{\reqind}{0.6cm}
+	\newlength{\reqw}
+	\newcommand{\req}[3]{%
+		\par\noindent
+		\settowidth{\reqw}{[#1]\hspace{0.5em}}%
+		\hangindent=\dimexpr\reqind+\reqw\relax\hangafter=1
+		\hspace*{\reqind}[#1]\hspace{0.5em}#3\ \textit{Prioridade: #2;}\par}
+	% Os títulos de seção e subseção desta parte seguem o mesmo estilo dos
+	% casos de uso (negrito e espaçamento definidos no preâmbulo).
+	\begingroup
+	\setlength{\parskip}{0pt}
+	\setlength{\parindent}{0pt}
+	
+	\section{Requisitos de domínio}
+	
+	\req{RD01}{Alta}{O sistema deve permitir rastrear o responsável por cada operação de campo.}
+	\req{RD02}{Média}{O sistema deve avisar quando um produto for destinado ao consumo antes do fim da carência.}
+	\req{RD03}{Alta}{O sistema deve impedir a saída de item de estoque com validade vencida.}
+	\req{RD18}{Alta}{O sistema deve impedir que o saldo de estoque fique negativo.}
+	\req{RD06}{Alta}{O sistema deve exigir identificação individual única para cada animal.}
+	\req{RD08}{Alta}{O sistema deve manter cada animal em um único lote por vez.}
+	\req{RD10}{Alta}{O sistema deve compor o custo de uma atividade apenas com os gastos diretamente vinculados a ela.}
+	
+	\section{Requisitos funcionais}
+	
+	\subsection{Acesso e usuários}
+	
+	\req{RF01}{Alta}{O sistema deve permitir que o usuário se autentique.}
+	\req{RF02}{Alta}{O sistema deve permitir ao usuário encerrar a sessão.}
+	\req{RF03}{Alta}{O sistema deve restringir as funções conforme o perfil do usuário.}
+	\req{RF04}{Alta}{O sistema deve permitir ao Proprietário cadastrar propriedades.}
+	\req{RF06}{Alta}{O sistema deve permitir ao Proprietário cadastrar cargos.}
+	\req{RF07}{Alta}{O sistema deve permitir cadastrar funcionários.}
+	\req{RF08}{Alta}{O sistema deve permitir cadastrar usuários.}
+	\req{RF09}{Alta}{O sistema deve permitir ao Proprietário atribuir perfil aos usuários.}
+	\req{RF10}{Média}{O sistema deve permitir ao Proprietário desativar usuários.}
+	\req{RF65}{Média}{O sistema deve permitir ao Proprietário atualizar o próprio perfil, incluindo o e-mail de acesso, o e-mail para alertas e a senha opcional. Para alterar o e-mail de acesso ou a senha, deve exigir a senha atual. Se a nova senha estiver em branco, deve manter a senha vigente (UC21).}
+	\req{RF66}{Média}{O sistema deve permitir ao Proprietário inativar e reativar cadastros sob sua administração, preservando seus dados, vínculos e histórico. A reativação de contas desativadas deve respeitar os vínculos autorizados e exigir novo login (UC43 e UC47).}
+	\req{RF11}{Média}{O sistema deve registrar o autor de cada alteração de dados.}
+	
+	\subsection{Pecuária}
+	
+	\req{RF12}{Alta}{O sistema deve permitir cadastrar animais.}
+	\req{RF13}{Alta}{O sistema deve permitir cadastrar lotes de animais.}
+	\req{RF67}{Média}{O sistema deve permitir ao Proprietário dar baixa em animais, encerrar lotes e reativá-los, respeitando as dependências entre animal, lote e pastagem e preservando o histórico (UC04 e UC11).}
+	\req{RF14}{Alta}{O sistema deve permitir cadastrar pastagens.}
+	\req{RF15}{Média}{O sistema deve permitir transferir um animal de um lote para outro.}
+	\req{RF16}{Média}{O sistema deve permitir registrar a pesagem de animais.}
+	\req{RF18}{Alta}{O sistema deve permitir registrar a vacinação de animais.}
+	\req{RF19}{Alta}{O sistema deve permitir registrar o tratamento sanitário de animais.}
+	\req{RF61}{Média}{O sistema deve permitir agendar ações sanitárias.}
+	\req{RF20}{Média}{O sistema deve permitir registrar a produção pecuária.}
+	
+	\subsection{Agricultura}
+	
+	\req{RF05}{Alta}{O sistema deve permitir cadastrar talhões.}
+	\req{RF21}{Alta}{O sistema deve permitir planejar safras por talhão.}
+	\req{RF22}{Alta}{O sistema deve permitir registrar o plantio em um talhão.}
+	\req{RF23}{Alta}{O sistema deve permitir registrar o manejo da lavoura.}
+	\req{RF24}{Alta}{O sistema deve permitir registrar a aplicação de insumos em um talhão.}
+	\req{RF25}{Alta}{O sistema deve baixar do estoque os insumos de uma aplicação confirmada.}
+	\req{RF26}{Alta}{O sistema deve permitir registrar a colheita de um talhão.}
+	
+	\subsection{Estoque e compras}
+	
+	\req{RF27}{Alta}{O sistema deve permitir cadastrar itens de estoque.}
+	\req{RF28}{Média}{O sistema deve permitir cadastrar fornecedores.}
+	\req{RF29}{Alta}{O sistema deve permitir registrar compras.}
+	\req{RF30}{Alta}{O sistema deve permitir registrar a entrada de itens no estoque.}
+	\req{RF31}{Alta}{O sistema deve permitir registrar a saída de itens do estoque.}
+	
+	\subsection{Financeiro e custos}
+	
+	\req{RF32}{Alta}{O sistema deve permitir registrar receitas.}
+	\req{RF33}{Alta}{O sistema deve permitir registrar despesas.}
+	\req{RF57}{Alta}{O sistema deve permitir registrar o recebimento de receitas.}
+	\req{RF64}{Alta}{O sistema deve permitir registrar o pagamento de despesas.}
+	\req{RF34}{Média}{O sistema deve apresentar o fluxo de caixa do período selecionado.}
+	\req{RF35}{Alta}{O sistema deve calcular o custo operacional de cada safra.}
+	\req{RF36}{Alta}{O sistema deve calcular o custo operacional de cada lote de animais.}
+	
+	\subsection{Pessoas e máquinas}
+	
+	\req{RF39}{Média}{O sistema deve permitir atribuir tarefas a funcionários.}
+	\req{RF40}{Média}{O sistema deve permitir consultar a situação das tarefas atribuídas.}
+	\req{RF41}{Alta}{O sistema deve permitir cadastrar máquinas.}
+	\req{RF42}{Média}{O sistema deve permitir registrar o abastecimento de máquinas.}
+	\req{RF62}{Média}{O sistema deve permitir planejar a manutenção preventiva de máquinas.}
+	\req{RF44}{Alta}{O sistema deve permitir registrar a manutenção preventiva de máquinas.}
+	\req{RF45}{Alta}{O sistema deve permitir registrar a manutenção corretiva de máquinas.}
+	
+	\subsection{Relatórios e alertas}
+	
+	\req{RF46}{Média}{O sistema deve apresentar painel de indicadores da propriedade.}
+	\req{RF47}{Alta}{O sistema deve gerar relatórios gerenciais por período.}
+	\req{RF50}{Média}{O sistema deve alertar sobre vacinações previstas.}
+	\req{RF51}{Média}{O sistema deve alertar sobre itens de estoque próximos do vencimento.}
+	\req{RF52}{Média}{O sistema deve alertar quando um item de estoque ficar abaixo do estoque mínimo.}
+	\req{RF53}{Média}{O sistema deve alertar sobre manutenções preventivas próximas do vencimento.}
+	
+	\section{Requisitos não funcionais}
+	
+	\req{RNF01}{Alta}{O sistema deve exibir listagens de até 500 registros em menos de 2 segundos em pelo menos 95\% das consultas, com 100 usuários simultâneos.}
+	\req{RNF05}{Alta}{O sistema deve funcionar nos navegadores Chrome, Firefox e Edge.}
+	\req{RNF06}{Média}{O sistema deve obter pontuação mínima de 70 na escala SUS.}
+	\req{RNF07}{Alta}{O sistema deve gerar uma cópia de segurança dos dados a cada 24 horas.}
+	\req{RNF10}{Alta}{O sistema deve negar o acesso a usuário sem sessão válida.}
+	\req{RNF11}{Alta}{O sistema não deve armazenar senhas em texto legível.}
+	\req{RNF12}{Média}{O sistema deve utilizar HTTPS nas comunicações entre o navegador e o servidor.}
+	\req{RNF15}{Alta}{O sistema deve ser desenvolvido em Java.}
+	\req{RNF16}{Alta}{O sistema deve utilizar o banco de dados PostgreSQL.}
+	
+	\section{Requisitos de interface}
+	
+	\req{RI01}{Alta}{O sistema deve estar conectado à Internet.}
+	\req{RI02}{Alta}{O sistema deve ser acessado por navegador web.}
+	\endgroup
+	
+	
+	\phantomsection
+	\addcontentsline{toc}{part}{DIAGRAMA DE CASOS DE USO}
+	\begin{center}\large\bfseries DIAGRAMA DE CASOS DE USO\end{center}
+	\vspace{.7cm}
+	\label{sec:casosuso}
+	
+	%==========================================================================
+	\section{Descrição dos Casos de Uso do Módulo de Cadastros Gerais}
+	%==========================================================================
+	\subsection{UC16 -- Cadastrar Propriedade}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC16 -- Cadastrar Propriedade}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Cadastrar a propriedade administrada pelo sistema.}
+		\ucrow{Pré-condições}{Proprietário com conta criada e autenticada; propriedade ainda não cadastrada. O primeiro cadastro não exige vínculo anterior com fazenda. Cada operação cadastra uma propriedade; os registros posteriores ficam vinculados a ela.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita cadastrar a propriedade.}{}
+		\ucstep{}{Solicita os dados necessários.}
+		\ucstep{2. Informa nome, área total em hectares, localização textual e responsável.}{}
+		\ucstep{}{Valida preenchimento, responsável e área positiva.}
+		\ucstep{3. Confirma os dados.}{}
+		\ucstep{}{Cadastra a propriedade, vincula-a à conta do Proprietário autenticado e confirma.}
+		\ucrow{Pós-condições}{Propriedade vinculada ao Proprietário e disponível para cadastrar cargos, funcionários e seus acessos.}
+	\end{ucficha}
+	
+	\subsection{UC17 -- Cadastrar Cargo}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC17 -- Cadastrar Cargo}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Cadastrar um cargo e seu custo-hora de referência.}
+		\ucrow{Pré-condições}{Proprietário autenticado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita cadastrar cargo.}{}
+		\ucstep{}{Solicita os dados necessários.}
+		\ucstep{2. Informa nome, atribuições e custo-hora de referência.}{}
+		\ucstep{}{Valida preenchimento, nome único na propriedade e taxa não negativa (zero é aceito).}
+		\ucstep{3. Confirma o cadastro.}{}
+		\ucstep{}{Registra o cargo e confirma.}
+		\ucrow{Pós-condições}{Cargo disponível para associação a funcionários em UC18.}
+	\end{ucficha}
+	
+	\subsection{UC18 -- Cadastrar Funcionário}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC18 -- Cadastrar Funcionário}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Cadastrar funcionário, sua vinculação ao cargo e sua taxa efetiva.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; propriedade e cargo cadastrados.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita cadastrar funcionário.}{}
+		\ucstep{}{Apresenta formulário e cargos existentes.}
+		\ucstep{2. Informa nome, cargo, equipe, horário de trabalho e, opcionalmente, custo-hora individual.}{}
+		\ucstep{}{Valida os dados e determina a taxa efetiva: a individual informada ou a referência do cargo; admite taxa zero e rejeita taxa negativa.}
+		\ucstep{3. Confirma o cadastro.}{}
+		\ucstep{}{Registra o funcionário e confirma, sem criar credenciais.}
+		\ucrow{Pós-condições}{Funcionário disponível para vinculação a usuário em UC23; o cadastro não concede acesso ao sistema.}
+	\end{ucficha}
+	
+	\subsection{UC38 -- Consultar Trilha de Auditoria}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC38 -- Consultar Trilha de Auditoria}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Consultar o histórico de operações relevantes, com autor, data, tipo de evento e referência do registro afetado.}
+		\ucrow{Pré-condições}{Proprietário autenticado e autorizado.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita consulta da auditoria por período e tipo de evento.}{}
+		\ucstep{}{Apresenta os filtros e valida o período.}
+		\ucstep{2. Confirma os filtros.}{}
+		\ucstep{}{Recupera os eventos registrados, sem alterar os registros originais.}
+		\ucstep{3. Consulta os eventos.}{}
+		\ucstep{}{Exibe autor, horário, operação, identificação da solicitação e referência do registro, respeitando dados pessoais e permissões.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 nenhum evento localizado: informa a ausência de resultados e encerra.}
+		\ucrow{Pós-condições}{Histórico auditável consultado, sem modificações.}
+	\end{ucficha}
+	
+	\subsection{UC47 -- Excluir Cadastro sem Histórico}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC47 -- Excluir Cadastro sem Histórico}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Cadastro de referência existente, excluindo contas de usuário, operações e eventos de auditoria.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita exclusão do cadastro selecionado.}{}
+		\ucstep{}{Verifica histórico operacional e vínculos dependentes.}
+		\ucstep{2. Confirma a exclusão apresentada.}{}
+		\ucstep{}{Revalida as dependências, exclui somente o cadastro elegível e registra a ação na auditoria.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{Inativação reversível (RF66): na listagem, o Proprietário seleciona Inativar e confirma. O sistema valida a permissão e as dependências, muda a situação do cadastro e registra a ação na auditoria. Os dados e vínculos são preservados, e o cadastro fica indisponível para novas operações que exijam registros ativos.}
+		\ucfull{Reativação (RF66): o Proprietário localiza o cadastro inativo na listagem, seleciona Reativar e confirma. Se as dependências permitirem a reativação, o sistema restaura a situação ativa e registra a ação. Esse fluxo abrange propriedades, cargos, funcionários, pastagens, talhões, fornecedores, itens de estoque, máquinas e configurações de alertas.}
+		\ucrow{Pós-condições}{Cadastro sem histórico nem dependências excluído; eventos de auditoria preservados. Nos fluxos alternativos, o cadastro permanece armazenado com a situação atualizada.}
+	\end{ucficha}
+	
+	%==========================================================================
+	\section{Descrição dos Casos de Uso do Módulo Agrícola}
+	%==========================================================================
+	\subsection{UC02 -- Cadastrar Talhão}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC02 -- Cadastrar Talhão}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Cadastrar um talhão vinculado à propriedade, com localização e descrição textual dos limites físicos.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita cadastrar talhão.}{}
+		\ucstep{}{Apresenta formulário vinculado à propriedade.}
+		\ucstep{2. Informa identificação, área em hectares, localização textual e, quando houver, a descrição dos limites e referências físicas.}{}
+		\ucstep{}{Valida campos, identificação única e área positiva que não exceda a da propriedade; apresenta a descrição para conferência, sem presumir validação geográfica.}
+		\ucstep{3. Confirma o cadastro.}{}
+		\ucstep{}{Registra o talhão, com a descrição de limites e a data, e confirma.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 1 talhão já cadastrado: apresenta-o; o ator encerra sem alteração ou segue ao passo 2 apenas para revisar a descrição de limites, e o sistema preserva a versão anterior.}
+		\ucrow{Pós-condições}{Talhão identificado e vinculado à propriedade, disponível para ciclos de cultivo; a revisão de limites não altera a área histórica de safras existentes.}
+	\end{ucficha}
+	
+	\subsection{UC03 -- Registrar Ciclo de Cultivo}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC03 -- Registrar Ciclo de Cultivo}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar a ocorrência de uma etapa do ciclo de cultivo.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; talhão cadastrado.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Seleciona o ciclo do talhão ou a opção de iniciar um novo ciclo no primeiro preparo.}{}
+		\ucstep{}{Apresenta histórico e etapas permitidas; no novo ciclo solicita identificação, cultura e área cultivada.}
+		\ucstep{2. Informa a etapa realizada, com data, observações e, quando aplicável, dados do novo ciclo.}{}
+		\ucstep{}{Valida identificação única do ciclo, área positiva em hectares que não exceda a do talhão e sequência preparo, plantio e colheita, com datas não futuras e não decrescentes.}
+		\ucstep{3. Confirma o registro.}{}
+		\ucstep{}{Registra a etapa no ciclo correto e atualiza seu histórico; o primeiro preparo cria o ciclo e a etapa em conjunto.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 encerramento da colheita: o ator registra explicitamente o encerramento, com data não anterior ao início nem aos registros de produção; o sistema exige produção ou perda total documentada em UC22 e segue ao passo 3.}
+		\ucrow{Pós-condições}{Etapa registrada em ciclo inequívoco; iniciar a colheita permite UC22. O encerramento só ocorre quando solicitado expressamente.}
+	\end{ucficha}
+	
+	\subsection{UC22 -- Registrar Produção da Colheita}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC22 -- Registrar Produção da Colheita}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar a quantidade obtida em uma colheita, admitindo registros parciais.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; ciclo com colheita iniciada e ainda não encerrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita registro de produção para o ciclo selecionado.}{}
+		\ucstep{}{Exibe talhão, cultura, área e registros anteriores da colheita.}
+		\ucstep{2. Informa data, quantidade, unidade e caráter parcial do registro.}{}
+		\ucstep{}{Valida data igual ou posterior ao início da colheita e não futura, quantidade não negativa e unidade compatível com os registros do ciclo.}
+		\ucstep{3. Confirma o registro.}{}
+		\ucstep{}{Registra a produção e confirma, sem encerrar automaticamente a colheita.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 quantidade zero: o ator informa perda total justificada; o sistema exige ausência de produção positiva já registrada e, validada a condição, segue ao passo 3.}
+		\ucrow{Pós-condições}{Quantidade e unidade vinculadas à safra para produtividade. O custo por hectare depende de custo e área, não da produção.}
+	\end{ucficha}
+	
+	\subsection{UC34 -- Planejar Safra}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC34 -- Planejar Safra}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Definir o planejamento de uma safra para um talhão e as operações de manejo previstas, sem declarar execução.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; talhão cadastrado.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita planejamento de safra para o talhão selecionado.}{}
+		\ucstep{}{Apresenta ciclos e planejamentos existentes.}
+		\ucstep{2. Informa cultura, área planejada, período previsto e operações de manejo previstas.}{}
+		\ucstep{}{Valida datas, identificação e área positiva não superior à do talhão.}
+		\ucstep{3. Confirma o planejamento.}{}
+		\ucstep{}{Registra o planejamento sem baixar insumos, atribuir tarefas ou contabilizar despesas.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 1 planejamento existente: exibe a versão atual; o ator encerra após consultar ou retorna ao passo 2 para revisar, preservando a versão anterior ao confirmar no passo 3.}
+		\ucrow{Pós-condições}{Planejamento documentado; a realização é registrada em UC03, UC01, UC13 e UC50.}
+	\end{ucficha}
+	
+	\subsection{UC50 -- Registrar Manejo da Lavoura}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC50 -- Registrar Manejo da Lavoura}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Talhão e safra cadastrados.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Seleciona a safra do talhão.}{}
+		\ucstep{}{Apresenta o ciclo e as operações registradas.}
+		\ucstep{2. Informa operação, data e responsável.}{}
+		\ucstep{}{Valida referências, data não futura e vínculo com o ciclo.}
+		\ucstep{3. Confirma o registro.}{}
+		\ucstep{}{Registra o manejo; aplicações de insumos seguem UC01, preservando vínculo com o manejo sem repetir a baixa ou o custo.}
+		\ucrow{Pós-condições}{Histórico de manejo atualizado.}
+	\end{ucficha}
+	
+	%==========================================================================
+	\section{Descrição dos Casos de Uso do Módulo Pecuário}
+	%==========================================================================
+	\subsection{UC04 -- Cadastrar Animal}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC04 -- Cadastrar Animal}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Cadastrar individualmente um animal da propriedade.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; propriedade, pastagem e lote cadastrados.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita cadastrar animal.}{}
+		\ucstep{}{Solicita os dados necessários.}
+		\ucstep{2. Informa identificação individual (brinco ou código), espécie, raça, peso em quilogramas, idade em meses, data de entrada e lote cadastrado.}{}
+		\ucstep{}{Valida campos, identificação individual única na propriedade, peso positivo, idade não negativa, data de entrada não futura nem anterior à formação do lote e vínculo do lote com a propriedade e a pastagem.}
+		\ucstep{3. Confirma o cadastro.}{}
+		\ucstep{}{Registra o animal e o vínculo inicial com o lote na data de entrada, preservando a identificação e a pesagem inicial.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{Baixa e reativação do animal (RF67): na listagem de animais, o Proprietário informa o motivo da baixa e confirma. O sistema encerra o vínculo atual com o lote e preserva o histórico. Para reativar o animal, o último lote vinculado deve estar ativo. Se estiver encerrado, o Proprietário deve reativar o lote primeiro (UC11).}
+		\ucrow{Pós-condições}{Animal vinculado ao lote informado e disponível para controle sanitário e transferência em UC41. Nos fluxos alternativos, a situação do animal e o vínculo com o lote refletem a baixa ou a reativação.}
+	\end{ucficha}
+	
+	\subsection{UC24 -- Agendar Ação Sanitária}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC24 -- Agendar Ação Sanitária}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Programar uma ação sanitária futura para animal ou lote.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; animal ou lote, produto sanitário, responsável e calendário aplicável cadastrados.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita agendamento da ação sanitária para o animal ou lote selecionado.}{}
+		\ucstep{}{Apresenta os produtos sanitários e os responsáveis cadastrados.}
+		\ucstep{2. Informa produto, data prevista e responsável.}{}
+		\ucstep{}{Valida referências, preenchimento, data atual ou futura e correspondência com o calendário sanitário definido em UC53; não exige saldo suficiente para agendar.}
+		\ucstep{3. Confirma o agendamento.}{}
+		\ucstep{}{Registra a ação pendente e confirma, sem alterar estoque ou custos.}
+		\ucrow{Pós-condições}{Ação sanitária pendente, disponível para posterior registro de aplicação em UC10.}
+	\end{ucficha}
+	
+	\subsection{UC10 -- Registrar Aplicação Sanitária}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC10 -- Registrar Aplicação Sanitária}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo ou Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar uma aplicação realizada de vacina ou medicamento e seu consumo.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; destino, produto sanitário e responsável cadastrados. O agendamento prévio é opcional.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Seleciona animal ou lote e, quando existir, o agendamento correspondente.}{}
+		\ucstep{}{Exibe histórico, dados e situação do agendamento, quando vinculado.}
+		\ucstep{2. Informa produto, partida/compra de origem, data real, quantidade total, unidade, dosagem registrada, responsável e referência do período de carência aplicável.}{}
+		\ucstep{}{Valida dados, data não futura nem anterior à entrada da partida, quantidade positiva, unidade cadastrada, saldo, validade, preço e compra de origem e compatibilidade com o agendamento; identifica o lote do animal na data. Medicamento ou vacina vencidos não podem ser baixados para uso.}
+		\ucstep{3. Confirma a aplicação.}{}
+		\ucstep{}{Registra aplicação e consumo uma única vez, baixa as partidas utilizadas, apropria o custo ao lote pelos preços de origem, preserva os vínculos e conclui o agendamento vinculado.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 1 aplicação sem agendamento: segue ao passo 2, sem criar agendamento retroativo.}
+		\ucrow{Pós-condições}{Histórico sanitário e estoque atualizados; agendamento concluído, quando houver. O consumo apropria o custo ao lote da aplicação pelo preço da compra de origem, sem criar segunda despesa.}
+	\end{ucficha}
+	
+	\subsection{UC11 -- Cadastrar Lote de Animais}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC11 -- Cadastrar Lote de Animais}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Cadastrar um lote identificado e vinculado a uma pastagem.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; propriedade e pastagem cadastradas.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita cadastrar lote.}{}
+		\ucstep{}{Apresenta pastagens cadastradas e identificação dos lotes existentes.}
+		\ucstep{2. Informa identificação, data de formação e pastagem do lote.}{}
+		\ucstep{}{Valida identificação única, data não futura e pastagem existente na propriedade; permite composição inicialmente vazia para vinculação no cadastro dos animais.}
+		\ucstep{3. Confirma a formação.}{}
+		\ucstep{}{Cadastra o lote e seu vínculo com a pastagem, preservando a data de formação.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{Encerramento e reativação do lote (RF67): na listagem de lotes, o Proprietário confirma o encerramento. A operação é permitida se o lote estiver sem animais ativos e sem vínculos abertos. O Proprietário pode reativá-lo quando a pastagem vinculada estiver ativa. O sistema preserva o histórico.}
+		\ucrow{Pós-condições}{Lote formado e disponível para ações sanitárias, tarefas, custos e movimentação de pastagem em UC26. Nos fluxos alternativos, a situação do lote reflete o encerramento ou a reativação.}
+	\end{ucficha}
+	
+	\subsection{UC26 -- Registrar Movimentação de Pastagem}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC26 -- Registrar Movimentação de Pastagem}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar a mudança de pastagem de um lote; a alocação inicial ocorre no cadastro do lote.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; lote cadastrado. As pastagens são locais físicos identificados por nome ou código e descrição.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita registro de movimentação para o lote selecionado.}{}
+		\ucstep{}{Exibe localização atual e histórico, quando existentes.}
+		\ucstep{2. Informa a pastagem de destino cadastrada e a data da movimentação.}{}
+		\ucstep{}{Valida preenchimento, destino diferente da origem, data não futura e não anterior à formação ou à última movimentação.}
+		\ucstep{3. Confirma a movimentação.}{}
+		\ucstep{}{Preserva origem, destino e data no histórico e atualiza a localização do lote.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 1 consulta da alocação inicial: apresenta a pastagem vinculada na formação do lote; para alterá-la, segue ao passo 2.}
+		\ucrow{Pós-condições}{Localização e histórico atualizados sem recriar o lote; composição e custos passados inalterados. Não há cálculo de lotação nem exclusividade da pastagem.}
+	\end{ucficha}
+	
+	\subsection{UC32 -- Registrar Pesagem}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC32 -- Registrar Pesagem}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo ou Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar uma pesagem individual ou coletiva, preservando a evolução do peso e a composição de referência do lote.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; animal ou lote com animais cadastrados.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita registro de pesagem para o animal ou lote selecionado.}{}
+		\ucstep{}{Exibe as pesagens existentes, distinguindo medições individuais e coletivas.}
+		\ucstep{2. Informa data, peso em quilogramas e tipo da medição.}{}
+		\ucstep{}{Valida peso positivo, data não futura e vínculo histórico; mantém separadas a pesagem individual e a pesagem do lote.}
+		\ucstep{3. Confirma o registro.}{}
+		\ucstep{}{Registra a medição no histórico do animal ou do lote selecionado, com a composição de referência, sem substituir pesagens anteriores.}
+		\ucrow{Pós-condições}{Histórico de peso atualizado, sem efeito sobre custos ou estoque.}
+	\end{ucficha}
+	
+	\subsection{UC33 -- Registrar Produção Pecuária}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC33 -- Registrar Produção Pecuária}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo ou Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar quantidade produzida por animal ou lote, com produto, unidade e data.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; animal ou lote cadastrado.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita registro de produção para o animal ou lote selecionado.}{}
+		\ucstep{}{Exibe a referência e os registros anteriores.}
+		\ucstep{2. Informa tipo de produto, data, quantidade, unidade e destinação, quando conhecida (consumo, venda ou outra).}{}
+		\ucstep{}{Valida data não futura, quantidade não negativa, unidade compatível e origem identificada.}
+		\ucstep{3. Confirma o lançamento.}{}
+		\ucstep{}{Registra a produção por animal ou lote, verifica os avisos de carência quando houver destinação ao consumo ou venda e não gera automaticamente receita, despesa ou movimentação de estoque.}
+		\ucrow{Pós-condições}{Produção pecuária disponível para relatórios e indicadores com unidades compatíveis.}
+	\end{ucficha}
+	
+	\subsection{UC40 -- Cadastrar Pastagem}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC40 -- Cadastrar Pastagem}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita cadastrar pastagem.}{}
+		\ucstep{}{Apresenta as pastagens cadastradas.}
+		\ucstep{2. Informa identificação e descrição física.}{}
+		\ucstep{}{Valida identificação única na propriedade e preenchimento.}
+		\ucstep{3. Confirma o cadastro.}{}
+		\ucstep{}{Registra a pastagem para vinculação aos lotes.}
+		\ucrow{Pós-condições}{Pastagem disponível em UC11 e UC26.}
+	\end{ucficha}
+	
+	\subsection{UC41 -- Transferir Animal entre Lotes}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC41 -- Transferir Animal entre Lotes}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Animal e lotes de origem e destino cadastrados; ambos vinculados a pastagens.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita transferência do animal selecionado.}{}
+		\ucstep{}{Exibe o lote e o histórico de vínculos.}
+		\ucstep{2. Informa lote de destino e data.}{}
+		\ucstep{}{Valida destino diferente da origem, mesma propriedade, data não futura, não anterior à última vinculação e sequência histórica sem sobreposição; a transferência não pode invalidar o lote já associado a operações posteriores.}
+		\ucstep{3. Confirma a transferência.}{}
+		\ucstep{}{Encerra o vínculo anterior e inicia o novo em conjunto, preservando o histórico e impedindo vínculo simultâneo.}
+		\ucrow{Pós-condições}{Animal no lote de destino; custos e eventos passados permanecem no lote da data do evento.}
+	\end{ucficha}
+	
+	\subsection{UC44 -- Consultar Evolução do Peso}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC44 -- Consultar Evolução do Peso}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo, Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Animal ou lote cadastrado.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Seleciona animal ou lote e período.}{}
+		\ucstep{}{Valida o filtro e consulta as pesagens registradas.}
+		\ucstep{2. Consulta a evolução.}{}
+		\ucstep{}{Apresenta pesos, datas, unidades e origem das medições, separando pesagens individuais de pesagens de lote.}
+		\ucrow{Pós-condições}{Histórico apresentado sem alterar medições.}
+	\end{ucficha}
+	
+	\subsection{UC53 -- Definir Calendário Sanitário}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC53 -- Definir Calendário Sanitário}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Espécie ou lote cadastrado.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita definição do calendário para a espécie ou lote selecionado.}{}
+		\ucstep{}{Apresenta as ações sanitárias e referências existentes.}
+		\ucstep{2. Informa ações e datas ou intervalos da orientação técnica.}{}
+		\ucstep{}{Valida referências e parâmetros informados, sem recomendar doses ou intervalos.}
+		\ucstep{3. Confirma o calendário.}{}
+		\ucstep{}{Salva a referência para os agendamentos de UC24 e alertas, sem registrar aplicação realizada.}
+		\ucrow{Pós-condições}{Calendário disponível; parâmetros dependem de validação técnica, conforme a especificação de domínio.}
+	\end{ucficha}
+	
+	%==========================================================================
+	\section{Descrição dos Casos de Uso do Módulo de Maquinário e Frota}
+	%==========================================================================
+	\subsection{UC05 -- Cadastrar Maquinário}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC05 -- Cadastrar Maquinário}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Cadastrar trator, veículo ou implemento agrícola.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita cadastro de maquinário do tipo selecionado.}{}
+		\ucstep{}{Apresenta os dados aplicáveis ao tipo escolhido.}
+		\ucstep{2. Informa identificação interna, modelo, ano, chassi quando aplicável, possibilidade de abastecimento e medidor, se houver.}{}
+		\ucstep{}{Valida identificação única, ano válido e dados exigíveis; diferencia horímetro (horas) de odômetro (quilômetros).}
+		\ucstep{3. Confirma o cadastro.}{}
+		\ucstep{}{Registra o equipamento e suas características operacionais.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 implemento sem chassi ou medidor: registra como não aplicável, mantém a identificação interna e segue ao passo 3.}
+		\ucrow{Pós-condições}{Equipamento disponível para manutenção e, quando abastecível, para UC19.}
+	\end{ucficha}
+	
+	\subsection{UC25 -- Planejar Manutenção Preventiva}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC25 -- Planejar Manutenção Preventiva}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Planejar uma manutenção preventiva da frota.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; equipamento cadastrado.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita planejamento de manutenção para o equipamento selecionado.}{}
+		\ucstep{}{Apresenta os planos existentes e o formulário.}
+		\ucstep{2. Informa serviço previsto e seu critério: data planejada, limite do medidor ou ambos, conforme o equipamento.}{}
+		\ucstep{}{Valida equipamento, descrição e critério informado; compara limites com a leitura disponível, respeitando horas ou quilômetros. Equipamento sem medidor utiliza data. Limite já atingido é indicado como manutenção vencida.}
+		\ucstep{3. Confirma o planejamento.}{}
+		\ucstep{}{Registra o plano pendente e confirma, sem gerar despesa.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 1 plano desejado já existe: o ator o consulta e encerra sem cadastrar outro.}
+		\ucrow{Pós-condições}{Plano disponível para vinculação à execução em UC06, sem efeito financeiro ou no estoque.}
+	\end{ucficha}
+	
+	\subsection{UC06 -- Registrar Execução de Manutenção}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC06 -- Registrar Execução de Manutenção}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar manutenção realizada e a despesa correspondente.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; equipamento cadastrado. O plano prévio é opcional.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Seleciona o equipamento e o respectivo plano pendente, quando houver.}{}
+		\ucstep{}{Exibe histórico e situação do plano selecionado.}
+		\ucstep{2. Informa data real, tipo, serviço, peças utilizadas, custo, referência da origem financeira e destino: safra, lote, tarefa ou despesa geral.}{}
+		\ucstep{}{Valida referências, data não futura, custo não negativo, descrição e compatibilidade do plano com o equipamento.}
+		\ucstep{3. Confirma a execução.}{}
+		\ucstep{}{Registra a manutenção e vincula a despesa existente ou cria uma única despesa para a origem ainda não contabilizada; conclui o plano vinculado, se existir.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 1 manutenção corretiva ou preventiva sem plano: segue ao passo 2, sem criar plano retroativo.}
+		\ucfull{passo 2 custo zero: admite serviço sem cobrança, sem criar despesa positiva.}
+		\ucrow{Pós-condições}{Histórico atualizado e despesa registrada uma única vez, quando houver custo. Não baixa peças do estoque nem comprova pagamento.}
+	\end{ucficha}
+	
+	\subsection{UC19 -- Registrar Abastecimento}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC19 -- Registrar Abastecimento}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo ou Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar um abastecimento realizado e sua despesa.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; equipamento cadastrado como abastecível.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita registro de abastecimento para o equipamento selecionado.}{}
+		\ucstep{}{Exibe o tipo de medidor e a última leitura, quando houver.}
+		\ucstep{2. Informa data, volume em litros, custo, destino (safra, lote, tarefa ou geral), leitura do medidor aplicável e referência financeira, inclusive o lançamento existente, se já contabilizado.}{}
+		\ucstep{}{Valida volume e custo positivos, data não futura nem anterior ao último abastecimento, destino e leitura não inferior à anterior; confere a origem financeira informada.}
+		\ucstep{3. Confirma o registro.}{}
+		\ucstep{}{Registra o abastecimento e gera a despesa apenas se a origem ainda não estiver contabilizada; caso contrário, vincula o lançamento existente. Atualiza a leitura em horas ou quilômetros.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 equipamento sem medidor: registra como não aplicável e segue ao passo 3.}
+		\ucfull{passo 2 origem já contabilizada, mas abastecimento ainda não registrado: apresenta o lançamento para conferência, preserva seu valor e destino financeiro e segue ao passo 3, vinculando-o sem nova despesa.}
+		\ucrow{Pós-condições}{Histórico e leitura atualizados; despesa criada ou lançamento existente vinculado, sem duplicação. O Operador informa e confere o valor deste abastecimento e sua referência, sem acesso a consolidações ou a dados financeiros não relacionados.}
+	\end{ucficha}
+	
+	\subsection{UC45 -- Registrar Horas de Uso}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC45 -- Registrar Horas de Uso}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo, Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Máquina cadastrada com horímetro.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Seleciona a máquina.}{}
+		\ucstep{}{Apresenta a leitura e a data anteriores.}
+		\ucstep{2. Informa data, nova leitura e atividade de destino, quando vinculada.}{}
+		\ucstep{}{Valida data não futura, sequência de datas e leitura não inferior à anterior.}
+		\ucstep{3. Confirma o registro.}{}
+		\ucstep{}{Preserva a leitura e o intervalo de uso, vincula a atividade informada e atualiza a referência dos planos de manutenção.}
+		\ucrow{Pós-condições}{Uso documentado para manutenção e rastreabilidade de custos; horas isoladas não geram valor monetário sem custo de origem registrado.}
+	\end{ucficha}
+	
+	%==========================================================================
+	\section{Descrição dos Casos de Uso do Módulo de Estoque e Compras}
+	%==========================================================================
+	\subsection{UC20 -- Cadastrar Item de Estoque}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC20 -- Cadastrar Item de Estoque}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Cadastrar a definição de um item controlado em estoque.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita cadastrar item.}{}
+		\ucstep{}{Solicita os dados necessários.}
+		\ucstep{2. Informa nome, unidade de medida, categoria e quantidade mínima.}{}
+		\ucstep{}{Valida preenchimento, nome único na propriedade e quantidade mínima não negativa.}
+		\ucstep{3. Confirma o cadastro.}{}
+		\ucstep{}{Registra a definição do item, com saldo inicial zero, e confirma.}
+		\ucrow{Pós-condições}{Item disponível para compras e consumos; o cadastro não cria entrada de estoque nem despesa.}
+	\end{ucficha}
+	
+	\subsection{UC01 -- Registrar Aplicação}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC01 -- Registrar Aplicação}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo ou Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar consumo de insumo agrícola ou ração e sua baixa de estoque.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; item, responsável e destino cadastrados. O saldo é validado no fluxo.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Seleciona safra/talhão para insumo agrícola ou lote para ração.}{}
+		\ucstep{}{Apresenta os itens compatíveis com o destino.}
+		\ucstep{2. Informa os dados da aplicação: item, partida/compra de origem, data, quantidade, unidade, responsável, tarefa vinculada e, para defensivo, cultura, orientação técnica e período de carência aplicável.}{}
+		\ucstep{}{Valida campos, destino, data não futura nem anterior à entrada da partida, quantidade positiva, unidade cadastrada e saldo; confere a cultura com a safra, sem recomendar dose ou produto nem converter unidades; confere validade, origem e preço da parcela consumida e revalida o saldo na confirmação. Insumos vencidos não podem ser baixados para uso.}
+		\ucstep{3. Confirma o consumo.}{}
+		\ucstep{}{Registra a aplicação, baixa cada partida uma única vez e preserva quantidade, preço de origem e custo apropriado ao destino.}
+		\ucrow{Pós-condições}{Aplicação registrada e estoque atualizado. Apropria o custo do consumo ao destino informado pelo preço da compra de origem, sem criar segunda despesa.}
+	\end{ucficha}
+	
+	\subsection{UC12 -- Cadastrar Fornecedor}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC12 -- Cadastrar Fornecedor}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Cadastrar fornecedor para reutilização em compras.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita cadastrar fornecedor.}{}
+		\ucstep{}{Solicita identificação e contato.}
+		\ucstep{2. Informa identificação do fornecedor e contato.}{}
+		\ucstep{}{Valida preenchimento e identificação única na propriedade.}
+		\ucstep{3. Confirma o cadastro.}{}
+		\ucstep{}{Registra o fornecedor e confirma, sem movimentar estoque ou finanças.}
+		\ucrow{Pós-condições}{Fornecedor disponível para uma ou várias compras; cadastrar fornecedor não registra compra.}
+	\end{ucficha}
+	
+	\subsection{UC27 -- Registrar Compra}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC27 -- Registrar Compra}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar compra já recebida, sua entrada em estoque e a obrigação financeira.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; fornecedor e itens cadastrados.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita registro de compra do fornecedor selecionado.}{}
+		\ucstep{}{Apresenta itens disponíveis, unidades e informações de partidas e validades quando aplicáveis.}
+		\ucstep{2. Informa data, referência da compra, itens, quantidades, unidades, valores, partida e validade quando aplicável; o destino operacional fica para o consumo.}{}
+		\ucstep{}{Valida referências, data não futura, quantidades e valores positivos, preço unitário de cada partida, unidades cadastradas e total igual à soma dos itens; apresenta resumo.}
+		\ucstep{3. Confirma os dados do recebimento.}{}
+		\ucstep{}{Registra a compra, uma entrada por item e partida e uma obrigação financeira pelo total, vinculada à compra, sem apropriar custo operacional aos destinos e sem baixa de caixa.}
+		\ucrow{Pós-condições}{Estoque acrescido e despesa/obrigação de origem única registrada na data da compra, sem implicar pagamento.}
+	\end{ucficha}
+	
+	\subsection{UC35 -- Consultar Estoque}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC35 -- Consultar Estoque}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo ou Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Consultar saldos por item e partida recebida, validades e indicação de estoque mínimo.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita consulta do estoque com os filtros informados.}{}
+		\ucstep{}{Apresenta itens, saldos e entradas com validade registrada.}
+		\ucstep{2. Seleciona item ou categoria.}{}
+		\ucstep{}{Calcula o saldo das entradas e baixas e destaca saldo abaixo do mínimo e partidas próximas do vencimento.}
+		\ucstep{3. Consulta os resultados.}{}
+		\ucstep{}{Exibe quantidades, unidades, validades conhecidas e destaques, sem alterar o estoque. Os alertas consolidados ficam em UC39.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 validade não informada: indica dado pendente, sem presumir produto válido.}
+		\ucfull{passo 2 nenhum item encontrado: exibe lista vazia, sem atribuir saldo a item inexistente.}
+		\ucrow{Pós-condições}{Estoque consultado, sem movimentações financeiras; a rastreabilidade de partidas depende do recebimento em UC27.}
+	\end{ucficha}
+	
+	\subsection{UC51 -- Registrar Movimentação de Estoque}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC51 -- Registrar Movimentação de Estoque}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Item cadastrado; a origem da movimentação deve ser identificada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Seleciona o tipo de movimentação para o item.}{}
+		\ucstep{}{Apresenta partidas e saldos. Compras seguem UC27; aplicações seguem UC01 ou UC10.}
+		\ucstep{2. Informa data, quantidade, unidade, motivo, origem e partida; em entrada, informa a referência do valor unitário; em consumo, informa atividade de destino.}{}
+		\ucstep{}{Valida referências, data não futura, unidade, quantidade positiva, saldo da saída e validade para uso; exige preço e origem para apropriar custo de consumo.}
+		\ucstep{3. Confirma a movimentação.}{}
+		\ucstep{}{Registra uma única entrada ou saída por origem; apropria custo de consumo, sem duplicar compras ou aplicações já registradas.}
+		\ucrow{Pós-condições}{Saldo e histórico atualizados; descarte de item vencido é registrado como descarte e não como uso, sem ser confundido com consumo de atividade.}
+	\end{ucficha}
+	
+	%==========================================================================
+	\section{Descrição dos Casos de Uso do Módulo de Gestão de Pessoas}
+	%==========================================================================
+	\subsection{UC07 -- Atribuir Tarefa de Campo}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC07 -- Atribuir Tarefa de Campo}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Atribuir tarefa a um Operador e vinculá-la a safra ou lote.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; funcionário com usuário Operador, safra ou lote cadastrados.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita atribuição da tarefa ao Operador selecionado.}{}
+		\ucstep{}{Exibe disponibilidade e tarefas existentes.}
+		\ucstep{2. Informa atividade, local, início e fim previstos e destino safra/lote.}{}
+		\ucstep{}{Valida preenchimento, destino e intervalo; verifica sobreposição com tarefas atribuídas.}
+		\ucstep{3. Confirma a atribuição.}{}
+		\ucstep{}{Registra a tarefa pendente e a disponibiliza na interface do Operador.}
+		\ucrow{Pós-condições}{Tarefa disponível ao executante em UC52 e vinculada ao destino, sem gerar custo neste momento. O Operador não precisa participar da atribuição; sua consulta ocorre em UC52.}
+	\end{ucficha}
+	
+	\subsection{UC13 -- Registrar Execução de Atividade}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC13 -- Registrar Execução de Atividade}
+		\ucrow{Ator primário}{Proprietário ou Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Concluir no sistema uma tarefa executada no campo e registrar seu tempo de trabalho.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; tarefa atribuída, destino e taxa efetiva do executante definidos. O Operador acessa somente suas tarefas.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. O Operador seleciona sua tarefa; o Proprietário seleciona a tarefa do executante em cujo nome fará o registro.}{}
+		\ucstep{}{Exibe tarefa, executante, destino e situação atual.}
+		\ucstep{2. Solicita conclusão da atividade com início, fim e observações informados.}{}
+		\ucstep{}{Valida tarefa ainda não concluída, autorização e intervalo positivo, sem instantes futuros.}
+		\ucstep{3. Confirma a conclusão.}{}
+		\ucstep{}{Calcula a duração em horas e o custo pela taxa vigente do executante; preserva taxa, duração, custo, executante e autor do registro e conclui a tarefa uma única vez.}
+		\ucrow{Pós-condições}{Tarefa concluída e mão de obra registrada uma vez no destino, com a taxa do executante e não a do Proprietário que registrou. Sem nova baixa de insumos e sem exibição do custo ao Operador.}
+	\end{ucficha}
+	
+	\subsection{UC52 -- Acompanhar Execução das Tarefas}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC52 -- Acompanhar Execução das Tarefas}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo, Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Propriedade cadastrada; o Operador possui vínculo com funcionário para consultar suas tarefas.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita consulta de tarefas com os filtros informados.}{}
+		\ucstep{}{Proprietário e Gerente consultam tarefas autorizadas; Operador consulta somente as próprias.}
+		\ucstep{2. Consulta a situação da tarefa.}{}
+		\ucstep{}{Apresenta atribuição, situação e execução registrada; valores de custo são restritos ao Proprietário.}
+		\ucrow{Pós-condições}{Situação consultada sem concluir ou alterar tarefas.}
+	\end{ucficha}
+	
+	%==========================================================================
+	\section{Descrição dos Casos de Uso do Módulo Financeiro e Custos}
+	%==========================================================================
+	\subsection{UC14 -- Registrar Receita}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC14 -- Registrar Receita}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar uma receita e sua vinculação financeira.}
+		\ucrow{Pré-condições}{Proprietário autenticado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita registrar receita.}{}
+		\ucstep{}{Apresenta formulário e destinos cadastrados.}
+		\ucstep{2. Informa data de referência, descrição, referência da origem, categoria, valor, destino e, em vendas, produto e origem.}{}
+		\ucstep{}{Valida data, valor, campos e destino; verifica duplicidade e, para venda de produção, apresenta os avisos de carência antes da confirmação.}
+		\ucstep{3. Confirma o lançamento.}{}
+		\ucstep{}{Registra a receita e confirma, sem tratar o valor como recebido.}
+		\ucrow{Pós-condições}{Receita vinculada ao destino e à data; não é criada automaticamente pelo registro de produção.}
+	\end{ucficha}
+	
+	\subsection{UC28 -- Registrar Despesa}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC28 -- Registrar Despesa}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar uma despesa que não foi gerada por outra operação do sistema.}
+		\ucrow{Pré-condições}{Proprietário autenticado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita registrar despesa manual.}{}
+		\ucstep{}{Apresenta formulário e destinos cadastrados.}
+		\ucstep{2. Informa data de referência, descrição, referência identificável da origem, categoria, valor e destino: safra, lote ou geral.}{}
+		\ucstep{}{Valida data não futura, valor positivo e campos; verifica se a origem já consta de compra, manutenção, abastecimento, mão de obra ou despesa manual.}
+		\ucstep{3. Confirma o lançamento.}{}
+		\ucstep{}{Registra a despesa de origem única e confirma, sem baixa de caixa.}
+		\ucrow{Pós-condições}{Despesa disponível para consulta e, se vinculada a safra ou lote, para apuração; o registro não comprova pagamento.}
+	\end{ucficha}
+	
+	\subsection{UC15 -- Apurar Custos da Safra}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC15 -- Apurar Custos da Safra}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Consultar os custos registrados de uma safra e seu custo por hectare.}
+		\ucrow{Pré-condições}{Proprietário autenticado; safra cadastrada, mesmo sem movimentos no período.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita apuração para a safra e o período selecionados.}{}
+		\ucstep{}{Exibe identificação, área histórica e filtros informados.}
+		\ucstep{2. Confirma a consulta.}{}
+		\ucstep{}{Valida o período inclusivo; soma os consumos apropriados, a mão de obra histórica e os custos de máquinas e demais despesas operacionais vinculadas, uma vez por origem; exclui a despesa de aquisição dos insumos consumidos.}
+		\ucstep{3. Consulta o resultado.}{}
+		\ucstep{}{Exibe composição, total, período e área cultivada preservada no ciclo; calcula total dividido pela área, sem recalcular taxas.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 sem registros: informa ausência de movimentos e total registrado zero, distinguindo ausência de registro de custo real inexistente; segue ao passo 3.}
+		\ucrow{Pós-condições}{Apuração exibida sem alterar registros; exclui despesas gerais, receitas e o valor das compras de estoque; inclui os consumos apropriados, sem duplicidade.}
+	\end{ucficha}
+	
+	\subsection{UC29 -- Apurar Custos do Lote}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC29 -- Apurar Custos do Lote}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Consultar os custos registrados de um lote e seu custo por animal de referência.}
+		\ucrow{Pré-condições}{Proprietário autenticado; lote cadastrado, mesmo sem movimentos no período.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita apuração para o lote e o período selecionados.}{}
+		\ucstep{}{Exibe identificação, data de formação e composição histórica disponível, incluindo as transferências registradas.}
+		\ucstep{2. Confirma a consulta.}{}
+		\ucstep{}{Valida o período inclusivo; soma os consumos apropriados, a mão de obra e os demais custos operacionais uma vez por origem, sem somar compras de estoque; usa a composição histórica na data final do período como quantidade de animais de referência.}
+		\ucstep{3. Consulta o resultado.}{}
+		\ucstep{}{Exibe composição dos custos, total, quantidade e data de referência; divide o total pela quantidade de animais válida.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 sem movimentos: informa ausência de registros e total registrado zero; segue ao passo 3.}
+		\ucrow{Pós-condições}{Apuração exibida sem novos lançamentos; despesas gerais e compras de estoque não entram novamente; consumos e custos sanitários são atribuídos ao lote na data do evento.}
+	\end{ucficha}
+	
+	\subsection{UC36 -- Registrar Liquidação Financeira}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC36 -- Registrar Liquidação Financeira}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Registrar recebimento de receita ou pagamento de despesa, sem recriar o lançamento de origem.}
+		\ucrow{Pré-condições}{Proprietário autenticado; lançamento de receita ou despesa existente.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita registro de liquidação para o lançamento pendente selecionado.}{}
+		\ucstep{}{Exibe valor, saldo a liquidar e liquidações anteriores.}
+		\ucstep{2. Informa valor liquidado, data efetiva e referência do comprovante.}{}
+		\ucstep{}{Valida valor positivo, data não futura nem anterior ao lançamento de origem, referência e valor não superior ao saldo pendente exibido.}
+		\ucstep{3. Confirma o recebimento ou pagamento.}{}
+		\ucstep{}{Confere novamente o saldo pendente, registra a liquidação vinculada à origem e atualiza o saldo, sem nova receita ou despesa.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 liquidação parcial: prossegue à confirmação do passo 3 e preserva o saldo restante para nova operação.}
+		\ucrow{Pós-condições}{Movimentação de caixa documentada uma única vez por solicitação.}
+	\end{ucficha}
+	
+	\subsection{UC37 -- Consultar Fluxo de Caixa}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC37 -- Consultar Fluxo de Caixa}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Consultar entradas e saídas efetivamente liquidadas e o saldo no período.}
+		\ucrow{Pré-condições}{Proprietário autenticado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita fluxo de caixa para o período definido.}{}
+		\ucstep{}{Apresenta filtros e saldo inicial de referência disponível.}
+		\ucstep{2. Confirma a consulta.}{}
+		\ucstep{}{Soma recebimentos e pagamentos de UC36 por data efetiva, separando obrigações ainda não liquidadas.}
+		\ucstep{3. Consulta o resultado.}{}
+		\ucstep{}{Exibe entradas, saídas, saldo líquido do período e pendências de receitas e despesas.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 sem liquidações: informa ausência de movimentos e valor movimentado zero.}
+		\ucfull{após o passo 3 exportação contábil: o ator solicita CSV dos lançamentos do período, incluindo sua situação de liquidação, no layout acordado com o escritório contábil; a versão PDF é uma apresentação adicional; o sistema gera e disponibiliza o arquivo e encerra sem alterar dados.}
+		\ucrow{Pós-condições}{Fluxo de caixa exibido (e exportado, se solicitado) sem criar nem modificar lançamentos.}
+	\end{ucficha}
+	
+	\subsection{UC48 -- Apurar Custos da Tarefa}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC48 -- Apurar Custos da Tarefa}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Tarefa cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita apuração da tarefa selecionada.}{}
+		\ucstep{}{Reúne mão de obra, consumos e custos de máquinas vinculados à tarefa.}
+		\ucstep{2. Consulta a composição.}{}
+		\ucstep{}{Soma cada origem uma única vez e exibe componentes, total registrado e dados pendentes.}
+		\ucrow{Pós-condições}{Custo da tarefa consultado sem criar despesa, pagamento ou custo adicional; consolidação por safra ou lote não repete componentes.}
+	\end{ucficha}
+	
+	%==========================================================================
+	\section{Descrição dos Casos de Uso do Módulo de Dashboard e Relatórios}
+	%==========================================================================
+	
+	\subsection{UC08 -- Gerar Relatório de Custos}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC08 -- Gerar Relatório de Custos}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Consultar no dashboard e gerar relatório dos custos registrados por destino.}
+		\ucrow{Pré-condições}{Proprietário autenticado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita relatório de custos para o período e os destinos informados.}{}
+		\ucstep{}{Valida período inclusivo e filtros, identificando safras, lotes e despesas gerais selecionados.}
+		\ucstep{2. Confirma a solicitação de geração.}{}
+		\ucstep{}{Enfileira o pedido e devolve seu identificador e situação PENDENTE; o trabalhador consolida custos pelas regras de UC15, UC29 e UC48; mantém despesas gerais separadas e evita duplicação entre origens.}
+		\ucstep{3. Acompanha a situação e consulta o relatório concluído.}{}
+		\ucstep{}{Exibe o andamento e, após a conclusão, os totais por destino e categoria, custo por hectare ou por animal quando calculável, denominadores, período e o critério de custo por consumo e compra de origem.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 sem dados: informa ausência de movimentos, apresenta relatório sem lançamentos e segue ao passo 3.}
+		\ucfull{após o passo 3 exportação: o ator solicita PDF ou CSV com os filtros, valores, denominadores e limitações do relatório. O sistema apresenta o identificador do pedido de geração e permite acompanhar sua situação. O trabalhador produz o arquivo, disponibilizado após a conclusão. Obter um arquivo já concluído não inicia novo processamento.}
+		\ucrow{Pós-condições}{Relatório disponível na tela e, quando solicitado, em PDF ou CSV, coerente com as apurações.}
+	\end{ucficha}
+	
+	\subsection{UC30 -- Gerar Relatório de Produtividade}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC30 -- Gerar Relatório de Produtividade}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Consultar produção e indicadores agrícolas e pecuários, preservando unidade, período e referência de comparação.}
+		\ucrow{Pré-condições}{Proprietário autenticado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita relatório para o período e o escopo selecionados: safra, talhão, animal ou lote.}{}
+		\ucstep{}{Valida período e identifica ciclos, produtos, unidades e vínculos históricos abrangidos.}
+		\ucstep{2. Confirma a solicitação de geração.}{}
+		\ucstep{}{Enfileira o pedido e devolve seu identificador e situação PENDENTE; o trabalhador consolida UC22 e UC33 por produto, unidade e período; para agricultura, divide a produção pela área histórica do ciclo. Para pecuária, apresenta a produção comparável por período e origem, sem misturar espécies, produtos ou unidades nem pressupor um denominador não definido.}
+		\ucstep{3. Acompanha a situação e consulta o relatório concluído.}{}
+		\ucstep{}{Exibe o andamento e, após a conclusão, a produção, unidade, período e origem; na agricultura, inclui área, produtividade por hectare e situação do ciclo. Na pecuária, apresenta as referências históricas de animal ou lote. Somente compara conjuntos com critérios compatíveis; indicador sem dados ou critério definido aparece como não calculável.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 sem produção registrada: informa ausência de dados, sem interpretar como perda total; segue ao passo 3.}
+		\ucfull{passo 2 perda total registrada com área positiva: exibe produção e produtividade zero, com a justificativa.}
+		\ucfull{após o passo 3 exportação: o ator solicita PDF ou CSV com filtros, unidades e situação dos ciclos. O sistema apresenta o identificador do pedido e seu andamento. O trabalhador produz o arquivo e o disponibiliza após a conclusão, sem alterar os dados de origem. Obter um arquivo já concluído não inicia novo processamento.}
+		\ucrow{Pós-condições}{Relatório agrícola ou pecuário exibido ou exportado sem alterar dados. Indicadores pecuários adicionais dependem da definição da medida e de seu denominador com a equipe; não são apresentados como calculados sem essa definição.}
+	\end{ucficha}
+	
+	\subsection{UC49 -- Gerar Relatório Gerencial}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC49 -- Gerar Relatório Gerencial}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Propriedade cadastrada; a consulta pode não encontrar registros no período.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Seleciona período, escopo e tipo: indicadores, histórico sanitário, produtivo ou de aplicações.}{}
+		\ucstep{}{Valida filtros e aplica as permissões de acesso.}
+		\ucstep{2. Solicita a consulta.}{}
+		\ucstep{}{Apresenta apenas dados registrados; reutiliza UC08 e UC30 para custos e produtividade.}
+		\ucstep{3. Solicita exportação no formato escolhido (PDF ou CSV), se desejar.}{}
+		\ucstep{}{Registra o pedido na fila e informa seu identificador. O trabalhador gera o relatório com período, filtros, unidades e identificação do escopo; o resultado é disponibilizado após a conclusão.}
+		\ucrow{Pós-condições}{Consulta ou arquivo disponível ao Proprietário para uso gerencial ou compartilhamento com o consultor; lançamentos contábeis são exportados em UC37. O compartilhamento externo não cria perfil de acesso.}
+	\end{ucficha}
+	
+	\subsection{UC39 -- Consultar Alertas Preventivos}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC39 -- Consultar Alertas Preventivos}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Consultar avisos de vencimento sanitário, manutenção preventiva, validade de produtos e estoque mínimo conforme os dados registrados.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita consultar alertas.}{}
+		\ucstep{}{Reúne ações sanitárias pendentes, manutenções planejadas e condições de estoque.}
+		\ucstep{2. Seleciona período e categorias de alerta.}{}
+		\ucstep{}{Verifica datas, uso das máquinas, saldos mínimos e vencimentos segundo a antecedência configurada em UC46, sem presumir execução.}
+		\ucstep{3. Consulta os resultados.}{}
+		\ucstep{}{Apresenta motivo, referência e data do evento; não executa a operação automaticamente.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 nenhum alerta aplicável: apresenta a ausência de alertas, sem indicar que registros desconhecidos estão regulares.}
+		\ucfull{após o passo 3: o ator solicita o resumo por e-mail; executa UC54 e retorna à consulta, sem alterar os alertas.}
+		\ucrow{Pós-condições}{Alertas exibidos (e enviados, se solicitado); planejamento, aplicações, compras e manutenção continuam em seus casos próprios.}
+	\end{ucficha}
+	
+	\subsection{UC46 -- Configurar Antecedência dos Alertas}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC46 -- Configurar Antecedência dos Alertas}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Propriedade cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita configurar alertas.}{}
+		\ucstep{}{Apresenta as categorias e os parâmetros existentes.}
+		\ucstep{2. Informa antecedência em dias para vencimentos por data e em horas ou quilômetros para manutenção por uso, conforme o medidor cadastrado.}{}
+		\ucstep{}{Valida preenchimento, valores não negativos e unidade compatível com o tipo de alerta e com o medidor.}
+		\ucstep{3. Confirma a configuração.}{}
+		\ucstep{}{Salva os parâmetros usados nas consultas e no envio dos alertas.}
+		\ucrow{Pós-condições}{Alertas de UC35 e UC39 usam a antecedência cadastrada, sem criar prazos automaticamente.}
+	\end{ucficha}
+	
+	\subsection{UC54 -- Enviar Alertas por E-mail}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC54 -- Enviar Alertas por E-mail}
+		\ucrow{Ator primário}{Proprietário ou Gerente de Campo.}
+		\ucrow{Ator secundário}{Serviço de e-mail.}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado; resumo de alertas consultado em UC39; endereço de e-mail cadastrado e serviço configurado.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita o envio do resumo de alertas.}{}
+		\ucstep{}{Apresenta o endereço cadastrado e o resumo que será encaminhado.}
+		\ucstep{2. Confirma o envio.}{}
+		\ucstep{}{Valida e registra o pedido na fila; informa o identificador e a situação PENDENTE. O trabalhador encaminha o resumo ao Serviço de e-mail e registra o resultado.}
+		\ucstep{3. Acompanha a situação pelo identificador recebido.}{}
+		\ucstep{}{Apresenta PENDENTE, EM\_EXECUCAO, CONCLUIDO ou FALHOU e, após o processamento, o resultado conhecido do encaminhamento e retorna à consulta de alertas, sem alterar os registros de origem.}
+		\ucrow{Pós-condições}{Solicitação encaminhada ao serviço; a aceitação não comprova entrega na caixa de entrada nem leitura pelo usuário.}
+	\end{ucficha}
+	
+	%==========================================================================
+	\section{Descrição dos Casos de Uso do Módulo de Funções Gerais}
+	%==========================================================================
+	\subsection{UC09 -- Realizar Login}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC09 -- Realizar Login}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo ou Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Autenticar um usuário cadastrado.}
+		\ucrow{Pré-condições}{Usuário com conta cadastrada; não é exigida sessão autenticada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita acesso ao sistema.}{}
+		\ucstep{}{Solicita as credenciais de acesso.}
+		\ucstep{2. Solicita entrada com e-mail e senha informados.}{}
+		\ucstep{}{Valida credenciais e conta ativa, identifica o perfil associado e inicia a sessão autenticada. O e-mail identifica a conta. A implementação deve verificar a senha contra hash BCrypt e iniciar a sessão HTTP.}
+		\ucstep{3. Acessa a interface disponibilizada.}{}
+		\ucstep{}{Apresenta as funcionalidades permitidas ao perfil e às fazendas autorizadas. Para Proprietário sem fazenda, disponibiliza o cadastro da primeira propriedade em UC16; não libera dados de outras fazendas.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{passo 2 usuário desiste: encerra sem sessão autenticada.}
+		\ucrow{Pós-condições}{Sessão iniciada para o usuário identificado; cada operação permanece sujeita à verificação de UC21.}
+	\end{ucficha}
+	
+	\subsection{UC21 -- Controlar Acesso por Perfil}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC21 -- Controlar Acesso por Perfil}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo ou Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Verificar a permissão ao solicitar acesso a uma funcionalidade.}
+		\ucrow{Pré-condições}{Usuário autenticado.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita funcionalidade, pelo menu ou por endereço direto.}{}
+		\ucstep{}{Identifica a sessão e o perfil do usuário.}
+		\ucstep{2. Aguarda a verificação.}{}
+		\ucstep{}{Confere a permissão prevista nos atores do caso solicitado e as restrições sobre os registros, como tarefas do próprio Operador.}
+		\ucstep{3. Prossegue na funcionalidade autorizada.}{}
+		\ucstep{}{Concede acesso somente às operações e informações permitidas.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{Meu Perfil (RF65): o Proprietário autenticado abre o próprio perfil e altera os dados desejados. Também pode atualizar o e-mail para alertas. O sistema exige a senha atual ao alterar o e-mail de acesso ou a senha e valida os dados antes de salvar. Se a nova senha ficar em branco, mantém a senha atual. Após a alteração de credenciais, o Proprietário faz novo login.}
+		\ucrow{Pós-condições}{Acesso autorizado à funcionalidade solicitada; na exceção, acesso negado e nenhuma operação protegida executada.}
+	\end{ucficha}
+	
+	\subsection{UC23 -- Cadastrar Usuário}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC23 -- Cadastrar Usuário}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Descrição}{Criar a conta do Proprietário por autocadastro ou criar, sob sua administração, uma conta vinculada a funcionário.}
+		\ucrow{Pré-condições do fluxo principal}{Proprietário autenticado, fazenda sob sua administração e funcionário cadastrado nessa fazenda. No autocadastro do fluxo alternativo, não são exigidos autenticação, funcionário ou fazenda prévios.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita cadastro de usuário para o funcionário selecionado.}{}
+		\ucstep{}{Exibe dados do funcionário e eventual conta já vinculada.}
+		\ucstep{2. Informa e-mail de acesso, senha, perfil (Proprietário, Gerente de Campo ou Operador), fazendas às quais a conta terá acesso e, opcionalmente, e-mail para alertas.}{}
+		\ucstep{}{Valida preenchimento, e-mail de acesso único, perfil permitido e ausência de outra conta do funcionário. As fazendas concedidas devem ser administradas pelo Proprietário e incluir a fazenda do funcionário.}
+		\ucstep{3. Confirma o cadastro.}{}
+		\ucstep{}{Cria a conta vinculada e confirma, aplicando as permissões do perfil escolhido.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{Autocadastro do Proprietário: (1) o visitante seleciona Cadastrar Proprietário; (2) informa nome, e-mail de acesso e senha; (3) o sistema valida os campos e a unicidade do e-mail de acesso, cria a conta com perfil Proprietário e armazena a senha como hash; (4) após autenticar-se em UC09, o Proprietário cadastra sua fazenda em UC16. A conta pode existir antes da fazenda e não depende de cadastro funcional. E-mail de acesso já utilizado ou dado inválido impede a criação e retorna ao passo 2 deste fluxo.}
+		\ucrow{Pós-condições}{Conta disponível para login. No fluxo principal, a conta fica vinculada ao funcionário e às fazendas autorizadas pelo Proprietário. No autocadastro, fica disponível o cadastro da primeira fazenda; o acesso às operações de uma fazenda depende do vínculo autorizado.}
+	\end{ucficha}
+	
+	\subsection{UC42 -- Encerrar Sessão}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC42 -- Encerrar Sessão}
+		\ucrow{Ator primário}{Proprietário, Gerente de Campo, Operador.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Usuário autenticado.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita encerrar a sessão.}{}
+		\ucstep{}{Encerra a sessão e apresenta confirmação.}
+		\ucrow{Pós-condições}{A sessão encerrada não permite novas operações protegidas.}
+	\end{ucficha}
+	
+	\subsection{UC43 -- Desativar Usuário}
+	\begin{ucficha}
+		\ucrow{Caso de Uso}{UC43 -- Desativar Usuário}
+		\ucrow{Ator primário}{Proprietário.}
+		\ucrow{Ator secundário}{--}
+		\ucrow{Pré-condições}{Ator autenticado e autorizado. Conta de usuário cadastrada.}
+		\ucbanner{Fluxo Principal}
+		\ucheads{Ator Primário}{Sistema}
+		\ucstep{1. Solicita desativação da conta selecionada.}{}
+		\ucstep{}{Apresenta a identificação da conta.}
+		\ucstep{2. Confirma a desativação.}{}
+		\ucstep{}{Desativa o acesso da conta e encerra suas sessões, preservando sua autoria no histórico.}
+		\ucbanner{Fluxos Alternativos}
+		\ucfull{Reativação de conta (RF66): o Proprietário seleciona a conta desativada e confirma a reativação. O sistema verifica a autorização sobre as fazendas vinculadas e, no caso de uma conta de funcionário, verifica se o funcionário está ativo. Se as condições forem atendidas, o sistema reativa a conta, registra a ação na auditoria e exige novo login.}
+		\ucrow{Pós-condições}{Conta desativada sem exclusão dos eventos de auditoria. No fluxo alternativo, a conta volta a permitir novo login e preserva o histórico.}
+	\end{ucficha}
+	
+	\clearpage
+	\begin{thebibliography}{99}
+		\setlength{\itemsep}{6pt}
+		\bibitem{michel2026} SOARES, Michel dos Santos. \textit{Engenharia de Software: material da disciplina, incluindo as Partes 13, 14 e 15}. Universidade Federal de Sergipe, 2026. Slides fornecidos à equipe.
+		\bibitem{ieee8301998} IEEE. \textit{IEEE Std 830-1998: IEEE Recommended Practice for Software Requirements Specifications}. New York: IEEE, 1998.
+	\end{thebibliography}
+\end{document}
