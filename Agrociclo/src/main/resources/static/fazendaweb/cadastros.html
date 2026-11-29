@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar registros · AgroCiclo</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="principalBody agroMod paginaRegistros">
+    <aside class="sidebar">
+        <a class="logo marcaRegistros" href="/fazendaweb/principal.html">
+            <img src="imagens/logo-broto.svg" alt="" width="32" height="32"> AgroCiclo
+        </a>
+        <nav class="sidebarMenu" aria-label="Navegação principal">
+            <a class="menuItem" href="/fazendaweb/principal.html">Visão geral</a>
+            <a class="menuItem" href="/fazendaweb/cadastros.html">Consultar registros</a>
+        </nav>
+        <div class="sidebarUser">
+            <div class="userAvatar" aria-hidden="true"></div>
+            <div class="userInfo"><strong></strong><span></span></div>
+        </div>
+    </aside>
+    <div class="mainContent">
+        <header class="cabecalhoRegistros">
+            <a href="/fazendaweb/principal.html" class="voltarPainel"><span aria-hidden="true">←</span> Voltar ao painel</a>
+            <div class="topActions">
+                <label class="seletorRegistros">Fazenda ativa <select class="selectFazenda" disabled></select></label>
+            </div>
+        </header>
+        <main class="dashboardContainer">
+            <div class="cabecalhoLista">
+                <div>
+                    <p class="trilhaRegistros" id="trilhaRegistro" hidden></p>
+                    <h1 id="tituloRegistro">Consultar registros</h1>
+                </div>
+                <a id="novoRegistro" class="acaoCadastro" hidden><span aria-hidden="true">＋</span> <span data-texto-acao>Cadastrar</span></a>
+            </div>
+            <p id="estadoRegistro" role="status">Carregando registros…</p>
+            <div id="diretorioRegistros" class="diretorioRegistros" hidden></div>
+            <section class="registrosPainel" aria-labelledby="tituloRegistro" id="listaRegistro" hidden>
+                <div id="tabelaRegistros"></div>
+                <nav class="agroAcoes" aria-label="Paginação" id="paginasRegistros" hidden>
+                    <button type="button" class="btnCancelar" id="paginaAnterior">Anterior</button>
+                    <span id="numeroPagina"></span>
+                    <button type="button" class="btnCancelar" id="paginaSeguinte">Próxima</button>
+                </nav>
+            </section>
+            <dialog class="agroDialog" id="detalhesRegistro" aria-labelledby="tituloDetalhes">
+                <header class="cabecalhoModal">
+                    <h2 id="tituloDetalhes">Detalhes</h2>
+                    <form method="dialog">
+                        <button class="fecharModal" aria-label="Fechar" title="Fechar">×</button>
+                    </form>
+                </header>
+                <div id="conteudoDetalhes"></div>
+            </dialog>
+        </main>
+    </div>
+    <script src="js/agrociclo-api.js"></script>
+    <script src="js/cadastros.js" type="module"></script>
+</body>
+</html>
