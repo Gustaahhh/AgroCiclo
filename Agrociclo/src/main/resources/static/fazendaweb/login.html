@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title> 🌱 AgroCiclo </title>
+</head>
+
+<body>
+    <div class="divisao">
+        <div class="ladoEsquerdo">
+            <div class="logo">
+                <h2><img src="imagens/logo-broto.svg" alt="" width="32" height="32"> AgroCiclo</h2>
+            </div>
+
+            <div class="textoIntro">
+                <h1>Sua fazenda e sua equipe sob seu controle.</h1>
+            </div>
+        </div>
+
+        <div class="ladoDireito">
+
+            <div class="cadastro">
+                <h1>Entrar no AgroCiclo</h1>
+                <p class="substituto">Autenticação dos perfis existentes.</p>
+
+                <form action="/api/auth/login" method="post">
+                    <label>E-mail ou login
+                        <input type="text" name="login" autocomplete="username" placeholder="Seu e-mail ou login" required>
+                    </label>
+                    <div class="linhaSenha">
+                        <label>Senha
+                            <input type="password" name="senha" autocomplete="current-password" placeholder="Sua senha" required>
+                        </label>
+                    </div>
+                    <button type="submit" class="botaoC">Entrar</button>
+                </form>
+                <p class="entrar">Ainda não tem conta? <a href="/index.html">Criar conta</a></p>
+            </div>
+        </div>
+    </div>
+<script src="js/agrociclo-api.js"></script>
+<script>
+    try { sessionStorage.removeItem('agrociclo.fazenda'); } catch {}
+    const parametros = new URLSearchParams(location.search);
+    const { toast } = AgroCicloAPI;
+    if (parametros.has('erro')) toast('Login ou senha inválidos, ou conta desativada.', true);
+    else if (parametros.has('sessao')) toast('Sua sessão expirou. Entre novamente.', true);
+    else if (parametros.has('perfilAtualizado')) toast('Credenciais atualizadas. Entre novamente.');
+    else if (parametros.has('logout')) toast('Sessão encerrada.');
+    else if (parametros.has('cadastro')) toast('Conta criada. Entre para cadastrar sua fazenda.');
+    else if (parametros.has('setup')) toast('Configuração concluída. Você já pode entrar.');
+    if (location.search) history.replaceState(null, '', location.pathname);
+</script>
+</body>
+
+</html>

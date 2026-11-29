@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu perfil · AgroCiclo</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="principalBody agroMod paginaPerfil">
+    <aside class="sidebar">
+        <div class="logo"><img src="../imagens/logo-broto.svg" alt="" width="32" height="32"> AgroCiclo</div>
+        <nav class="sidebarMenu" aria-label="Navegação principal">
+            <a class="menuItem" href="../principal.html">Visão geral</a>
+            <a class="menuItem" href="acessoSeguranca.html">Acesso e segurança</a>
+        </nav>
+        <div class="sidebarUser">
+            <div class="userAvatar" aria-hidden="true"></div>
+            <div class="userInfo"><strong></strong><span></span></div>
+        </div>
+    </aside>
+    <div class="mainContent">
+        <header class="topHeader">
+            <div class="breadcrumb">AgroCiclo / Acesso e segurança / <strong>Meu perfil</strong></div>
+            <div class="topActions"><select class="selectFazenda" aria-label="Fazenda ativa" disabled></select></div>
+        </header>
+        <main class="dashboardContainer">
+            <div class="dashTitleSection">
+                <h1>Meu perfil</h1>
+                <a class="btnSecundario" href="acessoSeguranca.html">Voltar ao módulo</a>
+            </div>
+            <section class="agroPanel">
+                <form id="meuPerfil" method="post">
+                    <fieldset class="grupoFormulario">
+                        <legend>E-mails da conta</legend>
+                        <div class="agroFields">
+                            <label>E-mail de acesso
+                                <input name="login" type="text" inputmode="email" autocomplete="username" required maxlength="254" disabled>
+                            </label>
+                            <label>E-mail para alertas
+                                <input name="emailAlertas" type="email" autocomplete="email" maxlength="254" disabled>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="grupoFormulario">
+                        <legend>Alterar senha</legend>
+                        <div class="agroFields">
+                            <label>Nova senha
+                                <input name="novaSenha" type="password" autocomplete="new-password" minlength="10" maxlength="72" disabled>
+                                <small class="campoOpcional">Deixe em branco para manter a senha atual.</small>
+                            </label>
+                            <label>Senha atual
+                                <input name="senhaAtual" type="password" autocomplete="current-password" maxlength="72" disabled>
+                                <small class="campoOpcional">Obrigatória para trocar o e-mail de acesso ou a senha.</small>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <div class="agroActions">
+                        <button class="agroBtn" type="submit" disabled>Salvar alterações</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script src="../js/agrociclo-api.js"></script>
+    <script src="../js/meu-perfil.js"></script>
+</body>
+</html>
