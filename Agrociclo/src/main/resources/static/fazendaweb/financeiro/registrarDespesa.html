@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 🌱 AgroCiclo </title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="principalBody">
+
+    <aside class="sidebar">
+        <div class="logo">
+                <img src="../imagens/logo-broto.svg" alt="" width="32" height="32">
+                AgroCiclo
+        </div>
+         <nav class="sidebarMenu">
+            <span class="menuCategoria">VISÃO GERAL</span>
+            <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
+
+            <span class="menuCategoria">CADASTROS GERAIS</span>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
+
+            <span class="menuCategoria">AGRICULTURA</span>
+            <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
+
+            <span class="menuCategoria">PECUÁRIA</span>
+            <a href="../pecuria/pecuaria.html" class="menuItem"><i data-lucide="beef"></i> Pecuária</a>
+
+            <span class="menuCategoria">SANIDADE ANIMAL</span>
+            <a href="../sanidadeAnimal/sanidadeAnimal.html" class="menuItem"><i data-lucide="plus-square"></i> Sanidade animal</a>
+
+            <span class="menuCategoria">ESTOQUE E COMPRAS</span>
+            <a href="../estoqueCompra/estoqueCompras.html" class="menuItem"><i data-lucide="boxes"></i> Estoque e compras</a>
+
+            <span class="menuCategoria">PESSOAS E TAREFAS</span>
+            <a href="../pessoaTarefa/pessoaTarefa.html" class="menuItem"><i data-lucide="users"></i> Pessoas e tarefas</a>
+
+            <span class="menuCategoria">MAQUINÁRIO E FROTA</span>
+            <a href="../maquinarioFrota/maquinarioFrota.html" class="menuItem"><i data-lucide="truck"></i> Maquinário e frota</a>
+
+            <span class="menuCategoria">FINANCEIRO</span>
+            <a href="../financeiro/financeiro.html" class="menuItem active"><i data-lucide="dollar-sign"></i> Financeiro</a>
+
+            <span class="menuCategoria">RELATÓRIOS E ALERTAS</span>
+            <a href="../relatorioAlerta/relatorioAlerta.html" class="menuItem"><i data-lucide="bar-chart-2"></i> Relatórios e alertas</a>
+
+            <span class="menuCategoria">ACESSO E SEGURANÇA</span>
+            <a href="../acessoSeguranca/acessoSeguranca.html" class="menuItem"><i data-lucide="shield"></i> Acesso e segurança</a>
+        </nav>
+        <div class="sidebarUser">
+            <div class="userAvatar">L</div>
+            <div class="userInfo">
+                <strong>Proprietário</strong>
+                <span>Carregando propriedade…</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="mainContent">
+        <header class="topHeader">
+            <div class="breadcrumb">
+                AgroCiclo / Financeiro / <strong>Registar despesa</strong>
+            </div>
+            <div class="topActions">
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
+                <button class="btnIcon"><i data-lucide="bell"></i></button>
+                <button class="btnIcon"><i data-lucide="user"></i></button>
+            </div>
+        </header>
+
+        <main class="dashboardContainer">
+            <div class="dashTitleSection">
+                <div>
+                    <span class="tagVerde">FINANCEIRO · SAÍDAS À VISTA</span>
+                    <h1>Registar despesa operacional</h1>
+                    <p>Registo imediato de saídas de caixa, despesas correntes de campo e pequenos pagamentos.</p>
+                </div>
+                <button class="btnSecundario" onclick="window.location.href='financeiro.html'">Voltar ao painel</button>
+            </div>
+
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Dados da despesa</h3></div><form class="formCadastroPropriedade" data-operacao="/api/lancamentos" data-method="POST" ><div class="linhaForm"><label>Data da operação<input type="date" name="dtaOperacao" data-past="true" required></label><label>Descrição<input type="text" name="descricao" required></label></div><div class="linhaForm"><label>Categoria<input type="text" name="categoria" required></label><label>Referência única do documento/operação<input type="text" name="referencia" required></label></div><div class="linhaForm"><label>Emitente / contraparte<input type="text" name="emitente" required></label><label>Valor (R$)<input type="number" name="valor" step="any" min="0" required></label></div><div class="linhaForm"><label>Safra<select class="selectForm" name="codSafra" data-ref="/api/safras/opcoes" data-id="safraId" data-label="identificacao"><option value="">Selecione...</option></select></label><label>Lote de animais<select class="selectForm" name="codLote" data-ref="/api/lotes" data-id="loteId" data-label="identificacao"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Tarefa<select class="selectForm" name="codTarefa" data-ref="/api/tarefas" data-id="tarefaId" data-label="atividade"><option value="">Selecione...</option></select></label></div><input type="hidden" name="tipo" value="DESPESA"><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/lancamentos" aria-live="polite"></div></div></section>
+        </main>
+    </div>
+    <script>window.lucide?.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
+</body>
+</html>
