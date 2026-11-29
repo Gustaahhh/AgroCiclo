@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://agrociclo-production.up.railway.app/"
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://agrociclo-production.up.railway.app/:path*"
+    }
+  ]
+}
